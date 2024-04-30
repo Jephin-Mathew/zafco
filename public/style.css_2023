@@ -1,0 +1,99 @@
+/*
+Theme Name: Zafco
+Author: Bellrae - Smacon Team 
+Description: A custom Html theme for Zafco
+Theme URI: 
+Author URI: Timi
+Description: 
+Version: 1.0.0
+*/
+
+header .main-menu .navbar #navbarNav .navbar-nav .nav-item{
+padding:0px 15px !important;	
+}
+
+.zaf-global{
+	padding:50px 0 175px 0;
+}
+header .main-menu .navbar{
+	padding:0;
+}
+
+.inner-content-area.support-service{
+	padding:0px 0px 100px 0px;
+}
+.globe-animation {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    bottom: 0px;
+    right: 0px;
+    width: 100%;
+    height: 100%;
+}
+
+.globe-animation img {
+    position: absolute;
+    top: 0px;
+}
+
+.globe-animation img.globe-pin {
+    z-index: 1;
+    opacity: 0;
+    animation: fade-in-out 3s linear infinite;
+}
+
+
+@media only screen and (max-width: 600px) {
+	
+	.zaf-global{
+		padding:50px 0 60px 0;
+	}
+	
+	.banner-no-image h1, .banner-no-image .h1
+	{
+	font-size:45px;
+	line-height:46px;
+	}
+	
+	.font-para{
+	padding:0 7px;
+	}
+	
+	.fs-3 {
+    font-size: 19px !important;
+    font-weight: 500;
+    line-height: 35px;
+}
+
+
+	header {
+    padding: 10px 0px;
+}
+
+       .inner-banner-imgonly {
+	       	min-height: 160px !important;
+       }
+
+      .banner-no-image{
+	      padding: 50px 30px !important;
+      }
+      
+      .inner-banner{
+      	min-height:300px !important;
+      }
+      
+      
+      .featured-text{
+      	padding: 40px 0px;
+      }
+      
+      .inner-content-area{
+      	padding:25px 0;
+      }
+      
+      .expertise .exp-wrapper .exp-boxes{
+          min-height: 396px !important;
+              height: 50vh !important;
+      }
+}

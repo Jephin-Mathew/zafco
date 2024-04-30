@@ -1,0 +1,89 @@
+//variables
+$transparent: transparent;
+$blue: #0FA2DA;
+$blog-blue: #F0F5F7;
+$light-blue: #CDEBF6;
+$text: #6D6E71;
+$bluedark: #0F5F93;
+
+$primary: #91A2A9;
+
+//fonts
+$font: 'metropolis';
+
+$img: "../images" !default;
+
+
+
+
+//Headings
+$headings-font-family: $font;
+$headings-font-weight: 500;
+$h1-font-size: 64px;
+$h2-font-size: 54px;
+$h3-font-size: 30px;
+$h4-font-size: 24px;
+$h5-font-size: 18px;
+$h6-font-size: 14px;
+
+
+$nav-link-font-size: 20px;
+$nav-link-font-weight: 500;
+
+
+//Buttons
+$btn-padding-y: 10px;
+$btn-padding-x: 20px;
+$btn-font-size: 15px;
+$btn-border-width: 1px;
+$btn-font-weight: 500;
+$btn-border-radius: 0px;
+$btn-font-family: $font;
+
+$btn-padding-y-sm: 10px;
+$btn-padding-x-sm: 15px;
+$btn-font-size-sm: 15px;
+$btn-border-radius-sm: 0px;
+
+//Gradients
+$text-gradient: linear-gradient(180deg, #00A5E4 36.46%, $blue 43.75%, #0057A5 76.04%);
+$banner-gradient: linear-gradient(282deg, rgba(0, 0, 0, 0.49) -6.33%, rgb(0 0 0 / 52%) 14.17%, rgb(0 0 0 / 82%) 89.93%);
+$btn-gradient: linear-gradient(180deg, #00A5E4 0%, #0FA2DA 10%, #0057A5 100%);
+$bg-gradient: linear-gradient(180deg, #0FA2DA 0%, #1E5486 79.17%, #233A69 100%);
+
+//Navbar
+$nav-link-font-weight: normal;
+$nav-link-font-size: 18px;
+$nav-link-color: $black;
+$nav-link-padding-y: 10px;
+$nav-link-padding-x: 30px;
+
+//container
+$container-max-width: 1600px;
+
+
+//form
+$input-transition: all 400ms linear;
+$input-border-radius: 0px;
+$form-select-indicator: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='none' stroke='#{$form-select-indicator-color}' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/></svg>");
+$input-border-width: 1px;
+$input-border-color: $text;
+$input-padding-y: 10px 10px;
+$input-padding-x: 0px 0px;
+$input-font-size: 14px;
+$input-bg: $transparent;
+$input-color: $text;
+$input-focus-bg: $transparent;
+$input-focus-border-color: $blue;
+$input-focus-color: $blue;
+$input-placeholder-color: $text;
+$input-font-weight: 400;
+$input-focus-box-shadow: none;
+
+$form-select-border-radius: 0px;
+
+
+//modal
+$modal-content-border-radius: 0px;
+$modal-xl: 1600px;
+$modal-inner-padding: 40px;

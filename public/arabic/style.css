@@ -1,0 +1,173 @@
+body{
+font-family: 'Changa', sans-serif !important;	
+}
+
+h6, .h6, h5, .h5, h4, .h4, h3, .h3, h2, .h2, h1, .h1{
+	font-family: 'Changa', sans-serif !important;
+}
+.inner-content-area.support-service{
+	padding:0px 0px 100px 0px;
+}
+
+.zaf-global{
+	padding:50px 0 175px 0;
+}
+
+.banner .flexslider .slides video{
+	right:-160px !important;
+}
+header .main-menu .navbar{
+	padding:0;
+}
+.globe-animation {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    bottom: 0px;
+    right: 0px;
+    width: 100%;
+    height: 100%;
+}
+
+.globe-animation img {
+    position: absolute;
+    top: 0px;
+}
+
+.globe-animation img.globe-pin {
+    z-index: 1;
+    opacity: 0;
+    animation: fade-in-out 3s linear infinite;
+}
+
+.dropdown-toggle::after {
+    margin-right: 10px !important;
+}
+
+.menu-wrap .navbar-nav .dropdown-menu a{
+	text-align:right;
+}
+
+.menu-wrap .language a{
+	text-align:right;
+}
+
+.globe-with-pin{
+	-webkit-transform: scaleX(-1);
+    transform: scaleX(-1);
+}
+
+.globe-pin{
+	-webkit-transform: scaleX(-1);
+    transform: scaleX(-1);
+}
+.manufacturing .manufacturing-box span.icon-text{
+	margin-right:10px;
+}
+
+.featured-content {
+    text-align: right;
+}
+
+.our-values-carousel .value-item h3 svg, .our-values-carousel .value-item .h3 svg
+{
+margin-left:10px;	
+}
+
+.expertise .exp-wrapper .exp-boxes:not(:first-child){
+	border-left:1px solid rgba(109,110,113,.5) !important;
+}
+
+
+.blue-tick li{
+	padding-right:43px;
+}
+
+.blue-tick li:before{
+	right:0px  !important;
+}
+
+
+.work-freedom .freedom-box:last-child::after{
+border-left:1px solid rgba(0,0,0,.13) !important;	
+}
+
+.work-freedom .freedom-box:first-child::after{
+border-left:1px solid rgba(0,0,0,.13) !important;	
+}
+
+
+.work-freedom .freedom-box::after{
+border-left: 1px solid rgba(0,0,0,.13) !important;	
+}
+
+
+.stay-tuned:not(.inner-content-area) .container-fluid, .stay-tuned:not(.inner-content-area) .container-sm, .stay-tuned:not(.inner-content-area) .container-md, .stay-tuned:not(.inner-content-area) .container-lg, .stay-tuned:not(.inner-content-area) .container-xl, .stay-tuned:not(.inner-content-area) .container-xxl{
+	padding-left:0px;
+}
+
+.stay-tuned .tuned-title::before{
+left:10px;
+    right: auto;	
+}
+
+header .main-menu .navbar #navbarNav .navbar-nav .nav-item{
+padding:0px 15px !important;	
+}
+
+.banner-no-image h1, .banner-no-image .h1{
+line-height:94px !important;	
+}
+
+
+@media only screen and (max-width: 600px) {
+	
+	.zaf-global{
+		padding:50px 0 60px 0;
+	}
+	
+	.banner-no-image h1, .banner-no-image .h1
+	{
+	font-size:45px;
+	line-height:46px;
+	}
+	.font-para{
+	padding:0 7px;
+	}
+	
+	.fs-3 {
+    font-size: 19px !important;
+    font-weight: 500;
+    line-height: 35px;
+}
+	
+	header {
+    padding: 10px 0px;
+}
+
+       .inner-banner-imgonly {
+	       	min-height: 160px !important;
+       }
+
+      .banner-no-image{
+	      padding: 50px 30px !important;
+      }
+      
+      .inner-banner{
+      	min-height:300px !important;
+      }
+      
+      
+      .featured-text{
+      	padding: 40px 0px;
+      }
+      
+      .inner-content-area{
+      	padding:25px 0;
+      }
+      
+      .expertise .exp-wrapper .exp-boxes{
+          min-height: 396px !important;
+              height: 50vh !important;
+      }
+}

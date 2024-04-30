@@ -1,0 +1,303 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\StoreBlogRequest;
+use App\Http\Requests\Admin\UpdateBlogRequest;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Http\Request;
+use App\Models\Eventsar;
+use App\Models\Eventimgar;
+use Illuminate\Support\Facades\DB;
+
+
+class EventarController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        
+        $list = Eventsar::where('status', '!=', 2)->get();
+        
+        
+        return view('admin.eventar.index', ['list' => $list]);
+        
+    }
+    
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        return view('admin.eventar.create');
+    }
+    
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+
+        $request->validate([
+            'banner' => 'required|image|mimes:jpeg,png,jpg,gif',
+            'thumbnail_image' => 'required|image|mimes:jpeg,png,jpg,gif'// Adjust the max size as needed
+          
+           ]);
+        $isChecked =$request->featured;
+        if($isChecked=='on')
+        {
+            $d=Eventsar::where('featured',1)->where('status',1)->first();
+            if ($d!=null) {
+                return redirect()->back()->with('error','Only one post can be featured at a time. Post titled '.$d->title.' is alredy in featured slot');
+            } 
+            
+        }
+       
+      
+
+
+        
+        $banner = Eventsar::create([
+            'title'       => $request->title,
+            'slug'       => $request->slug,
+            'title_ar'       => $request->title_ar,
+            'short_description' => $request->short_description,
+            'short_description_ar' => $request->short_description_ar,
+            'banner_title' => $request->banner_title,
+            'banner_title_ar' => $request->banner_title_ar,
+            'description' => $request->description,
+            'youtubeurl' => $request->youtubeurl,
+            'loc' => $request->loc,
+            'description_ar' => $request->description_ar,
+            'priority' => (!empty($request->priority))?$request->priority:1,
+            'status' => (isset($request->status))?1:0,
+            'featured' => (isset($request->featured))?1:0,
+            'created_at' => time(),
+            'updated_at' => time(),
+        ]);
+        
+        
+        if ($request->file('thumbnail_image')) {
+            $this->storeAttachment('thumbnail_image', $request, $banner);
+        }
+        
+        if ($request->file('thumbnail_image_ar')) {
+            $this->storeAttachment('thumbnail_image_ar', $request, $banner);
+        }
+        
+        if ($request->file('banner')) {
+            $this->storeAttachment('banner', $request, $banner);
+        }
+        
+        if ($request->file('banner_ar')) {
+            $this->storeAttachment('banner_ar', $request, $banner);
+        }
+        
+        return redirect(route('admin.eventar'));
+    }
+    
+    /**
+     * Display the specified resource.
+     */
+    public function show(Eventsar $homeBanner)
+    {
+        die("s");
+    }
+    
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit($id)
+    {
+        
+        $data = Eventsar::find($id);
+        
+        return view('admin.eventar.edit',compact('data'));
+        
+    }
+    
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update($id,Request $request)
+    {
+        
+        $input = $request->all();
+
+        $blog = Eventsar::find($id);
+        $isChecked =$request->featured;
+       
+        if($isChecked=='on')
+        {
+            $d=Eventasr::where('featured',1)->where('status',1)->first();
+            if ($d!=null > 0 && $d->id!=$id) {
+                return redirect()->back()->with('error','Only one post can be featured at a time. Post titled '.$d->title.' is alredy in featured slot');
+            } 
+            
+        }
+
+        if($isChecked=='on')
+        {
+            $f=1;
+            
+        }
+        else{
+            $f=0;
+        }
+       
+        
+        $blog->update([
+            'title' => $input['title'],
+            'slug' => $input['slug'],
+            'title_ar' => $input['title_ar'],
+            'short_description' => $input['short_description'],
+            'short_description_ar' => $input['short_description_ar'],
+            'description' => $input['description'],
+            'youtubeurl' =>  $input['youtubeurl'],
+            'loc' => $input['loc'],
+            'description_ar' => $input['description_ar'],
+            'priority' => $input['priority'],
+            'status' => (isset($input['status']))?1:0,
+            'featured' => $f,
+            'updated_at' => time(),
+            
+        ]);
+        
+        if (!empty($input['thumbnail_image'])) {
+            $this->updateAttachment('thumbnail_image', $input['thumbnail_image'], $blog);
+        }
+        
+        if (!empty($input['thumbnail_image_ar'])) {
+            $this->updateAttachment('thumbnail_image_ar', $input['thumbnail_image_ar'], $blog);
+        }
+        
+        if (!empty($input['banner'])) {
+            $this->updateAttachment('banner', $input['banner'], $blog);
+        }
+        
+        if (!empty($input['banner_ar'])) {
+            $this->updateAttachment('banner_ar', $input['banner_ar'], $blog);
+        }
+        
+        return redirect()->route('admin.eventar')
+                    ->with('success','Event updated successfully');
+        
+    }
+    
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy($id)
+    {
+        $homeBanner = Eventsar::find($id);
+        
+        $homeBanner->update([
+            'status'       => 2,
+        ]);
+        
+        return redirect()->route('admin.eventar')
+        ->with('success','Event deleted successfully');
+        
+    }
+    
+    protected function storeAttachment($attribute, $request, $homeBanner)
+    {
+        
+        $ext      = $request->file($attribute)->extension();
+        $contents = file_get_contents($request->file($attribute));
+        $filename = str::random(25);
+        $path     = "blog/$filename.$ext";
+        Storage::disk('public')->put($path, $contents);
+        $homeBanner->update([$attribute => $path]);
+      
+    }
+    
+    protected function updateAttachment($attribute, $request, $homeBanner)
+    {
+        $ext = $request->extension();
+        $contents = file_get_contents($request);
+        $filename = str::random(25);
+        $path     = "blog/$filename.$ext";
+        Storage::disk('public')->put($path, $contents);
+        $homeBanner->update([$attribute => $path]);
+    }
+
+
+
+    public function imgupload($id)
+    {
+        $list = DB::table('event_imgar')->select('id','img')->where('event',$id)->where('status',0)->get();
+
+       return view('admin.eventar.img',["eventid"=>$id,"list"=>$list]);
+    }
+
+
+    public function storeimg(Request $request)
+    {
+     
+      
+
+
+  
+   $request->validate([
+    //'img' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048'// Adjust the max size as needed
+    'eventid' => 'required', // Adjust validation rules as needed
+   ]);
+   
+        $file = $request->file('img');
+      
+       
+       
+    
+        if ($file) {
+          
+            
+               
+               
+                $ext = $file->getClientOriginalExtension();
+              
+                if (in_array($ext, ['jpeg','webp', 'png', 'jpg', 'gif'])) {
+                  
+                    $banner = Eventimgar::create([
+                        'event' => $request->eventid,
+                        'status' => $request->filled('status') ? 1 : 0,
+                    ]);
+    
+                    
+                    $ext =  $ext = $file->getClientOriginalExtension();
+                  
+                   
+                    $filename = str::random(25);
+                    $path     = "blog/{$filename}.{$file->getClientOriginalExtension()}";
+                
+                    Storage::disk('public')->put($path, file_get_contents($file->getRealPath()));
+                    $banner->update(['img' => $path]);
+    
+                    return redirect()->back()->with('success', 'Image uploaded successfully.');
+                } else {
+                    return redirect()->back()->with('error', 'Invalid file format. Please upload a JPEG, PNG, JPG, or GIF.');
+                }
+            
+        } else {
+            return redirect()->back()->with('error', 'Please upload a file.')->withInput();
+        }
+    }
+
+
+    public function destroyimg($id)
+    {
+        $homeBanner = Eventimgar::find($id);
+        
+        $homeBanner->update([
+            'status'       => 1,
+        ]);
+        
+        return redirect()->back()->with('success','Image deleted');
+        
+    }
+    
+}
