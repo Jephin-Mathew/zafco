@@ -41,7 +41,7 @@
 
     
 
-    <section class="zaf-global" />
+    <section class="zaf-global">
         <div class="globe-animation">
             <img src="/images/globe-with-pin-globe.png" class="globe-with-pin">
             <img src="/images/globe-with-pin-pin.png" class="globe-pin">
@@ -347,7 +347,7 @@ font-size:27px;
                     <div class="row">
                         <div class="col-12 col-md-4 col-lg-5">
                             <div class="timeline-year">
-                                <!-- <span>{{ $milestoneItem->title }}</span> -->
+                                 {{-- <span>{{ $milestoneItem->title }}</span>  --}}
                             </div>
                         </div>
                         <div class="col-12 col-md-8 col-lg-7 timeline-caption-wrap">

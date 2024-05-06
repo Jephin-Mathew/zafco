@@ -22,7 +22,7 @@
 <link rel="canonical" href="https://zafco.com/ar/about-us/zafco-overview"/>
 </head>
 
-<x-website-layout>
+<x-ar-website-layout>
 @include('layouts.ar.header')
  
      <section class="inner-banner-imgonly" style="background-repeat: no-repeat;background-position: center center;background-size: cover;background-image: url({{url('/images')}}/overviewbanner-min.png);">
@@ -40,12 +40,17 @@
         </div>
     </section>
 
-    
+    {{-- <style>
+        .globe-animation img {
+            padding-right: 950px;
+            
+        }
+    </style> --}}
 
-    <section class="zaf-global" />
-        <div class="globe-animation">
-            <img src="/images/globe-with-pin-globe.png" class="globe-with-pin">
-            <img src="/images/globe-with-pin-pin.png" class="globe-pin">
+    <section class="zaf-global"  style="overflow-x: hidden;">
+        <div  class="globe-animation" style="overflow-y: hidden; overflow-x: hidden;">
+            <img  src="/images/globe-with-pin-globe.png" style="margin-right: 670px;">
+            <img src="/images/globe-with-pin-pin.png" style="margin-right: 670px;" >
         </div>
         <div class="container-fluid">
             <div class="caption-width">
@@ -253,7 +258,8 @@
         </div>
     </section>
     <?php }?>
-    
+
+   
     <section class="about-timeline">
         <div class="year-wraps">
             <div class="timeline-carousel-years">
@@ -269,11 +275,11 @@
                     <div class="row">
                         <div class="col-12 col-md-4 col-lg-5">
                             <div class="timeline-year">
-                                <!-- <span>{{ $milestoneItem->title }}</span> -->
+                                 {{-- <span>{{ $milestoneItem->title }}</span>  --}}
                             </div>
                         </div>
                         <div class="col-12 col-md-8 col-lg-7 timeline-caption-wrap">
-                            <div class="timeline-caption">
+                            <div class="timeline-caption"style="margin-right:350px;">
                                 <div class="timeline-animation">
                                     <h3>{{ $milestoneItem->short_description_ar }}</h3>
                                 </div>
@@ -287,9 +293,12 @@
               
         </div>
     </section>
+
+
+
     
-<!--
-    <section class="about-timeline">
+
+    {{-- <section class="about-timeline">
         <div class="timeline-carousel">
         	@foreach($milestoneList as $milestoneItem)
             <aside class="timeline-item" style="background-image: url({{url("/uploads")}}/{{ $milestoneItem->image }});">
@@ -313,7 +322,7 @@
             </aside>
             @endforeach
         </div>
-    </section>
-    -->
+    </section> --}}
+    
  @include('layouts.ar.footer')
- </x-website-layout>
+ </x-ar-website-layout>

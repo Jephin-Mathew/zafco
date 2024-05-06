@@ -1,5 +1,5 @@
 
-<link href="../css/contact_form.css" rel="stylesheet" type="text/css"><script src="../js/contact_validation.js"></script>
+<link href="/css/contact_form.css" rel="stylesheet" type="text/css"><script src="../js/contact_validation.js"></script>
 </head>
 	
 
