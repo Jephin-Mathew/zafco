@@ -20,6 +20,11 @@
                     <x-text-input id="title_ar" class="block mt-1 w-full" type="text" name="title_ar" autofocus value="{{ $brand->title_ar }}"/>
                     <x-input-error :messages="$errors->get('title_ar')" class="mt-2" />
                 </div>
+                <div class="mt-4">
+                    <x-input-label for="title_rs" :value="__('Title (RS)')" />
+                    <x-text-input id="title_rs" class="block mt-1 w-full" type="text" name="title_rs" autofocus value="{{ $brand->title_ar }}"/>
+                    <x-input-error :messages="$errors->get('title_rs')" class="mt-2" />
+                </div>
 
                 <div class="mt-4">
                     <x-input-label for="short_description" :value="__('Short Description')" />
@@ -32,6 +37,11 @@
                     <x-input-label for="short_description_ar" :value="__('Short Description Ar')" />
                     <x-text-area  name="short_description_ar" id="short_description_ar" value="{!! $brand->short_description_ar !!}"/>
                     <x-input-error :messages="$errors->get('short_description_ar')" class="mt-2" />
+                </div>
+                <div class="mt-4">
+                    <x-input-label for="short_description_rs" :value="__('Short Description Rs')" />
+                    <x-text-area  name="short_description_rs" id="short_description_rs" value="{!! $brand->short_description_ar !!}"/>
+                    <x-input-error :messages="$errors->get('short_description_rs')" class="mt-2" />
                 </div>
 
   <div class="mt-4">
@@ -55,6 +65,16 @@
                     @endif
                     
                 </div>
+                  <div class="mt-4">
+                    <x-input-label for="image_rs" :value="__('Image Rs')" />
+                    <x-file-input name="image_rs" id="image_rs" />
+                    <x-input-error :messages="$errors->get('image_rs')" class="mt-2" />
+                    
+                    @if(!empty($brand->image_rs))
+                    <img src='{{url("/uploads")}}/{{ $brand->image_rs }}' width="150px" height="150px">
+                    @endif
+                    
+                </div>
                 
                 <div class="mt-4">
                     <x-input-label for="banner" :value="__('Banner')" />
@@ -73,6 +93,15 @@
                     <x-input-error :messages="$errors->get('banner_ar')" class="mt-2" />
                     
                     @if(!empty($brand->banner_ar))
+                    <img src='{{url("/uploads")}}/{{ $brand->banner_ar }}' width="150px" height="150px">
+                    @endif
+                </div>
+				<div class="mt-4">
+                    <x-input-label for="banner_rs" :value="__('Banner RS')" />
+                    <x-file-input name="banner_rs" id="banner_rs" />
+                    <x-input-error :messages="$errors->get('banner_rs')" class="mt-2" />
+                    
+                    @if(!empty($brand->banner_rs))
                     <img src='{{url("/uploads")}}/{{ $brand->banner_ar }}' width="150px" height="150px">
                     @endif
                 </div>
@@ -101,6 +130,16 @@
                     @endif
                     
                 </div>
+				<div class="mt-4">
+                    <x-input-label for="banner_two_rs" :value="__('Banner Rs Two')" />
+                    <x-file-input name="banner_two_rs" id="banner_two_rs" />
+                    <x-input-error :messages="$errors->get('banner_two_rs')" class="mt-2" />
+                    
+                    @if(!empty($brand->banner_two_rs))
+                    <img src='{{url("/uploads")}}/{{ $brand->banner_two_ar }}' width="150px" height="150px">
+                    @endif
+                    
+                </div>
                 
                   
                  <div class="mt-4">
@@ -114,6 +153,11 @@
                     <x-input-label for="description_ar" :value="__('Description Ar')" />
                     <x-text-area  name="description_ar" id="description_ar" value="{!! $brand->description_ar !!}"/>
                     <x-input-error :messages="$errors->get('description_ar')" class="mt-2" />
+                </div>
+                <div class="mt-4">
+                    <x-input-label for="description_rs" :value="__('Description Rs')" />
+                    <x-text-area  name="description_rs" id="description_rs" value="{!! $brand->description_rs !!}"/>
+                    <x-input-error :messages="$errors->get('description_rs')" class="mt-2" />
                 </div>
                 
                       
@@ -130,6 +174,11 @@
                     <x-text-input class="block mt-1 w-full" name="highlight_one_title_ar" id="highlight_one_title_ar" value="{{ $brand->highlight_one_title_ar }}"/>
                     <x-input-error :messages="$errors->get('highlight_one_title_ar')" class="mt-2" />
                 </div>
+                <div class="mt-4">
+                    <x-input-label for="highlight_one_title_rs" :value="__('Highlight One Title Rs')" />
+                    <x-text-input class="block mt-1 w-full" name="highlight_one_title_rs" id="highlight_one_title_rs" value="{{ $brand->highlight_one_title_rs }}"/>
+                    <x-input-error :messages="$errors->get('highlight_one_title_rs')" class="mt-2" />
+                </div>
                 
                 
                   <div class="mt-4">
@@ -142,6 +191,11 @@
                     <x-input-label for="highlight_one_ar" :value="__('Highlight One Ar')" />
                     <x-text-area name="highlight_one_ar" id="highlight_one_ar" value="{!! $brand->highlight_one_ar !!}"/>
                     <x-input-error :messages="$errors->get('highlight_one_ar')" class="mt-2" />
+                </div>
+                <div class="mt-4">
+                    <x-input-label for="highlight_one_rs" :value="__('Highlight One Rs')" />
+                    <x-text-area name="highlight_one_rs" id="highlight_one_rs" value="{!! $brand->highlight_one_rs !!}"/>
+                    <x-input-error :messages="$errors->get('highlight_one_rs')" class="mt-2" />
                 </div>
                 
                 
@@ -170,6 +224,11 @@
                     <x-text-input class="block mt-1 w-full" name="highlight_two_title_ar" id="highlight_two_title_ar" value="{{ $brand->highlight_two_title_ar }}"/>
                     <x-input-error :messages="$errors->get('highlight_two_title_ar')" class="mt-2" />
                 </div>
+                <div class="mt-4">
+                    <x-input-label for="highlight_two_title_rs" :value="__('Highlight Two Title Rs')" />
+                    <x-text-input class="block mt-1 w-full" name="highlight_two_title_rs" id="highlight_two_title_rs" value="{{ $brand->highlight_two_title_rs }}"/>
+                    <x-input-error :messages="$errors->get('highlight_two_title_rs')" class="mt-2" />
+                </div>
                 
                 
                   <div class="mt-4">
@@ -182,6 +241,11 @@
                     <x-input-label for="highlight_two_ar" :value="__('Highlight Two  Ar')" />
                     <x-text-area name="highlight_two_ar" id="highlight_two_ar" value="{!! $brand->highlight_two_ar !!}"/>
                     <x-input-error :messages="$errors->get('highlight_two_ar')" class="mt-2" />
+                </div>
+                <div class="mt-4">
+                    <x-input-label for="highlight_two_rs" :value="__('Highlight Two  Rs')" />
+                    <x-text-area name="highlight_two_rs" id="highlight_two_rs" value="{!! $brand->highlight_two_rs !!}"/>
+                    <x-input-error :messages="$errors->get('highlight_two_rs')" class="mt-2" />
                 </div>
                 
                 
@@ -207,6 +271,11 @@
                     <x-text-input class="block mt-1 w-full" name="highlight_three_title_ar" id="highlight_three_title_ar" value="{{ $brand->highlight_two_title_ar }}"/>
                     <x-input-error :messages="$errors->get('highlight_three_title_ar')" class="mt-2" />
                 </div>
+                <div class="mt-4">
+                    <x-input-label for="highlight_three_title_rs" :value="__('Highlight Three Title Rs')" />
+                    <x-text-input class="block mt-1 w-full" name="highlight_three_title_rs" id="highlight_three_title_rs" value="{{ $brand->highlight_two_title_rs }}"/>
+                    <x-input-error :messages="$errors->get('highlight_three_title_rs')" class="mt-2" />
+                </div>
                 
                 
                   <div class="mt-4">
@@ -219,6 +288,11 @@
                     <x-input-label for="highlight_three_ar" :value="__('Highlight Three  Ar')" />
                     <x-text-area name="highlight_three_ar" id="highlight_three_ar" value="{!! $brand->highlight_three_ar !!}"/>
                     <x-input-error :messages="$errors->get('highlight_three_ar')" class="mt-2" />
+                </div>
+                <div class="mt-4">
+                    <x-input-label for="highlight_three_rs" :value="__('Highlight Three  Rs')" />
+                    <x-text-area name="highlight_three_rs" id="highlight_three_rs" value="{!! $brand->highlight_three_rs !!}"/>
+                    <x-input-error :messages="$errors->get('highlight_three_rs')" class="mt-2" />
                 </div>
                 
                 
@@ -237,6 +311,11 @@
                     <x-text-input class="block mt-1 w-full" name="highlight_four_title_ar" id="highlight_four_title_ar" value="{{ $brand->highlight_four_title_ar }}"/>
                     <x-input-error :messages="$errors->get('highlight_four_title_ar')" class="mt-2" />
                 </div>
+                <div class="mt-4">
+                    <x-input-label for="highlight_four_title_rs" :value="__('Highlight Four Title Rs')" />
+                    <x-text-input class="block mt-1 w-full" name="highlight_four_title_rs" id="highlight_four_title_rs" value="{{ $brand->highlight_four_title_rs }}"/>
+                    <x-input-error :messages="$errors->get('highlight_four_title_rs')" class="mt-2" />
+                </div>
                 
                 
                   <div class="mt-4">
@@ -249,6 +328,11 @@
                     <x-input-label for="highlight_four_ar" :value="__('Highlight Four Ar')" />
                     <x-text-area name="highlight_four_ar" id="highlight_four_ar" value="{!! $brand->highlight_four_ar !!}"/>
                     <x-input-error :messages="$errors->get('highlight_four_ar')" class="mt-2" />
+                </div>
+                <div class="mt-4">
+                    <x-input-label for="highlight_four_rs" :value="__('Highlight Four Rs')" />
+                    <x-text-area name="highlight_four_rs" id="highlight_four_rs" value="{!! $brand->highlight_four_rs !!}"/>
+                    <x-input-error :messages="$errors->get('highlight_four_rs')" class="mt-2" />
                 </div>
                 
                 

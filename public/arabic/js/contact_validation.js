@@ -1,20 +1,47 @@
-// $Id: $
+// // $Id: $
+// function zf_ValidateAndSubmit(e){
+//     e.preventDefault(); // Prevent the default form submission
+
+//     if(zf_CheckMandatory()){
+//         if(zf_ValidCheck()){
+//             if(isSalesIQIntegrationEnabled){
+//                 zf_addDataToSalesIQ();
+//             }
+//             // Set the Arabic success message here
+//             alert("تم إرسال النموذج بنجاح!"); // Replace this with your Arabic success message
+//             return false; // Prevent the form from submitting
+//         } else {
+//             return false;
+//         }
+//     } else {
+//         return false;
+//     }
+// }
 function zf_ValidateAndSubmit(){
+
+
+
+
+
+
+
+
+
+
     if(zf_CheckMandatory()){
         if(zf_ValidCheck()){
             if(isSalesIQIntegrationEnabled){
                 zf_addDataToSalesIQ();
             }
-            // Set the Arabic success message here
-            alert("تم إرسال الاستمارة بنجاح!"); // Replace this with your Arabic success message
             return true;
-        } else {
+        }else{
             return false;
         }
-    } else {
+    }else{
         return false;
     }
 }
+
     function zf_CheckMandatory(){
     for(i = 0 ; i < zf_MandArray.length ; i ++) {
           var fieldObj=document.forms.form[zf_MandArray[i]];

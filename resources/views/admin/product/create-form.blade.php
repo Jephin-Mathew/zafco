@@ -43,6 +43,11 @@
                     <x-text-input id="title_ar" class="block mt-1 w-full" type="text" name="title_ar" autofocus value="{{ old('title_ar') }}"/>
                     <x-input-error :messages="$errors->get('title_ar')" class="mt-2" />
                 </div>
+                <div class="mt-4">
+                    <x-input-label for="title_rs" :value="__('Title (RS)')" />
+                    <x-text-input id="title_rs" class="block mt-1 w-full" type="text" name="title_rs" autofocus value="{{ old('title_rs') }}"/>
+                    <x-input-error :messages="$errors->get('title_rs')" class="mt-2" />
+                </div>
 
                 <div class="mt-4">
                     <x-input-label for="short_description" :value="__('Home Short Description')" />
@@ -55,6 +60,11 @@
                     <x-text-area placeholder="Add description" name="short_description_ar" id="short_description_ar" value="{{ old('short_description_ar') }}"/>
                     <x-input-error :messages="$errors->get('short_description_ar')" class="mt-2" />
                 </div>
+                <div class="mt-4">
+                    <x-input-label for="short_description_rs" :value="__('Home Short Description Rs')" />
+                    <x-text-area placeholder="Add description" name="short_description_rs" id="short_description_rs" value="{{ old('short_description_rs') }}"/>
+                    <x-input-error :messages="$errors->get('short_description_rs')" class="mt-2" />
+                </div>
                 
                 	<div class="mt-4">
                     <x-input-label for="home_background_image" :value="__('Home Page Background  Image')" />
@@ -65,6 +75,11 @@
                   <div class="mt-4">
                     <x-input-label for="home_background_image_ar" :value="__('Home Page Background Image Ar')" />
                     <x-file-input name="home_background_image_ar" id="home_background_image_ar" />
+                    <x-input-error :messages="$errors->get('home_background_image')" class="mt-2" />
+                </div>
+                  <div class="mt-4">
+                    <x-input-label for="home_background_image_rs" :value="__('Home Page Background Image Rs')" />
+                    <x-file-input name="home_background_image_rs" id="home_background_image_rs" />
                     <x-input-error :messages="$errors->get('home_background_image')" class="mt-2" />
                 </div>
                 
@@ -83,6 +98,11 @@
                     <x-text-area  name="description_ar" id="description_ar" value="{{ old('description_ar') }}"/>
                     <x-input-error :messages="$errors->get('description_ar')" class="mt-2" />
                 </div>
+                <div class="mt-4">
+                    <x-input-label for="description_rs" :value="__('Description Rs')" />
+                    <x-text-area  name="description_rs" id="description_rs" value="{{ old('description_rs') }}"/>
+                    <x-input-error :messages="$errors->get('description_rs')" class="mt-2" />
+                </div>
 
   				<div class="mt-4">
                     <x-input-label for="image" :value="__('Image')" />
@@ -94,6 +114,11 @@
                     <x-input-label for="image_ar" :value="__('Image Ar')" />
                     <x-file-input name="image_ar" id="image_ar" />
                     <x-input-error :messages="$errors->get('image_ar')" class="mt-2" />
+                </div>
+                  <div class="mt-4">
+                    <x-input-label for="image_rs" :value="__('Image Rs')" />
+                    <x-file-input name="image_rs" id="image_rs" />
+                    <x-input-error :messages="$errors->get('image_rs')" class="mt-2" />
                 </div>
                 
                 <div class="mt-4">
@@ -107,6 +132,11 @@
                     <x-file-input name="banner_ar" id="banner_ar" />
                     <x-input-error :messages="$errors->get('banner_ar')" class="mt-2" />
                 </div>
+				<div class="mt-4">
+                    <x-input-label for="banner_rs" :value="__('Banner RS')" />
+                    <x-file-input name="banner_rs" id="banner_rs" />
+                    <x-input-error :messages="$errors->get('banner_rs')" class="mt-2" />
+                </div>
 
                  <div class="mt-4">
                     <x-input-label for="banner_title" :value="__('Banner Title')" />
@@ -118,6 +148,11 @@
                     <x-input-label for="banner_title_ar" :value="__('Banner Title Ar')" />
                     <x-text-input id="banner_title_ar" class="block mt-1 w-full" type="text" name="banner_title_ar" autofocus value="{{ old('banner_title_ar') }}"/>
                     <x-input-error :messages="$errors->get('banner_title_ar')" class="mt-2" />
+                </div>
+ <div class="mt-4">
+                    <x-input-label for="banner_title_rs" :value="__('Banner Title Rs')" />
+                    <x-text-input id="banner_title_rs" class="block mt-1 w-full" type="text" name="banner_title_rs" autofocus value="{{ old('banner_title_rs') }}"/>
+                    <x-input-error :messages="$errors->get('banner_title_rs')" class="mt-2" />
                 </div>
                  
                  
@@ -133,6 +168,11 @@
                     <x-file-input name="background_image_ar" id="background_image_ar" />
                     <x-input-error :messages="$errors->get('background_image_ar')" class="mt-2" />
                 </div>
+<div class="mt-4">
+                    <x-input-label for="background_image_rs" :value="__('Background Image Rs')" />
+                    <x-file-input name="background_image_rs" id="background_image_rs" />
+                    <x-input-error :messages="$errors->get('background_image_rs')" class="mt-2" />
+                </div>
                       
                 
                   <div class="mt-4">
@@ -146,6 +186,11 @@
                     <x-text-area name="our_brand_description_ar" id="our_brand_description_ar" value="{{ old('our_brand_description_ar') }}"/>
                     <x-input-error :messages="$errors->get('our_brand_description_ar')" class="mt-2" />
                 </div>
+                <div class="mt-4">
+                    <x-input-label for="our_brand_description_rs" :value="__('Our Brand Description Rs')" />
+                    <x-text-area name="our_brand_description_rs" id="our_brand_description_rs" value="{{ old('our_brand_description_rs') }}"/>
+                    <x-input-error :messages="$errors->get('our_brand_description_rs')" class="mt-2" />
+                </div>
                 
                 <div class="mt-4">
                     <x-input-label for="partner_brand_description" :value="__('Partner Brand Description')" />
@@ -158,6 +203,11 @@
                     <x-input-label for="partner_brand_description_ar" :value="__('Partner Brand Description Ar')" />
                     <x-text-area name="partner_brand_description_ar" id="partner_brand_description_ar" value="{{ old('partner_brand_description_ar') }}"/>
                     <x-input-error :messages="$errors->get('partner_brand_description_ar')" class="mt-2" />
+                </div>
+                <div class="mt-4">
+                    <x-input-label for="partner_brand_description_rs" :value="__('Partner Brand Description Rs')" />
+                    <x-text-area name="partner_brand_description_rs" id="partner_brand_description_rs" value="{{ old('partner_brand_description_rs') }}"/>
+                    <x-input-error :messages="$errors->get('partner_brand_description_rs')" class="mt-2" />
                 </div>
                 
                  <div class="mt-4">

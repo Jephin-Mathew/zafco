@@ -54,16 +54,22 @@ class ProductController extends Controller
             'title'       => $request->title,
             'slug'       => $request->slug,
             'title_ar'       => $request->title_ar,
+            'title_rs'       => $request->title_rs,
             'short_description' => $request->short_description,
             'short_description_ar' => $request->short_description_ar,
+            'short_description_rs' => $request->short_description_rs,
             'description' => $request->description,
             'description_ar' => $request->description_ar,
+            'description_rs' => $request->description_rs,
             'banner_title' => $request->banner_title,
             'banner_title_ar' => $request->banner_title_ar,
+            'banner_title_rs' => $request->banner_title_rs,
             'our_brand_description' => $request->our_brand_description,
             'our_brand_description_ar' => $request->our_brand_description_ar,
+            'our_brand_description_rs' => $request->our_brand_description_rs,
             'partner_brand_description' => $request->partner_brand_description,
             'partner_brand_description_ar' => $request->partner_brand_description_ar,
+            'partner_brand_description_rs' => $request->partner_brand_description_rs,
             'priority' => (!empty($request->priority))?$request->priority:1,
             'status' => (isset($request->status))?1:0,
             'created_at' => time(),
@@ -78,6 +84,9 @@ class ProductController extends Controller
         if ($request->file('image_ar')) {
             $this->storeAttachment('image_ar', $request, $banner);
         }
+        if ($request->file('image_rs')) {
+            $this->storeAttachment('image_rs', $request, $banner);
+        }
         
         if ($request->file('background_image')) {
             $this->storeAttachment('background_image', $request, $banner);
@@ -85,6 +94,9 @@ class ProductController extends Controller
         
         if ($request->file('background_image_ar')) {
             $this->storeAttachment('background_image_ar', $request, $banner);
+        }
+        if ($request->file('background_image_rs')) {
+            $this->storeAttachment('background_image_rs', $request, $banner);
         }
         
         if ($request->file('banner')) {
@@ -94,6 +106,9 @@ class ProductController extends Controller
         if ($request->file('banner_ar')) {
             $this->storeAttachment('banner_ar', $request, $banner);
         }
+        if ($request->file('banner_rs')) {
+            $this->storeAttachment('banner_rs', $request, $banner);
+        }
         
         
         if ($request->file('home_background_image')) {
@@ -102,6 +117,9 @@ class ProductController extends Controller
         
         if ($request->file('home_background_image_ar')) {
             $this->storeAttachment('home_background_image_ar', $request, $banner);
+        }
+        if ($request->file('home_background_image_rs')) {
+            $this->storeAttachment('home_background_image_rs', $request, $banner);
         }
         
         return redirect(route('admin.product'));
@@ -142,16 +160,22 @@ class ProductController extends Controller
             'title'       => $input['title'],
             'slug'       => $input['slug'],
             'title_ar'       => $input['title_ar'],
+            'title_rs'       => $input['title_rs'],
             'short_description' => $input['short_description'],
             'short_description_ar' => $input['short_description_ar'],
+            'short_description_rs' => $input['short_description_rs'],
             'description' => $input['description'],
             'description_ar' => $input['description_ar'],
+            'description_rs' => $input['description_rs'],
             'banner_title' => $input['banner_title'],
             'banner_title_ar' => $input['banner_title_ar'],
+            'banner_title_rs' => $input['banner_title_rs'],
             'our_brand_description' => $input['our_brand_description'],
             'our_brand_description_ar' => $input['our_brand_description_ar'],
+            'our_brand_description_rs' => $input['our_brand_description_rs'],
             'partner_brand_description' => $input['partner_brand_description'],
             'partner_brand_description_ar' => $input['partner_brand_description_ar'],
+            'partner_brand_description_rs' => $input['partner_brand_description_rs'],
             'priority' => $input['priority'],
             'status' => (isset($input['status']))?1:0,
             'updated_at' => time(),
@@ -165,6 +189,9 @@ class ProductController extends Controller
         if (!empty($input['image_ar'])) {
             $this->updateAttachment('image_ar', $input['image_ar'], $product);
         }
+        if (!empty($input['image_rs'])) {
+            $this->updateAttachment('image_rs', $input['image_rs'], $product);
+        }
         
         if (!empty($input['banner'])) {
             $this->updateAttachment('banner', $input['banner'], $product);
@@ -172,6 +199,9 @@ class ProductController extends Controller
         
         if (!empty($input['banner_ar'])) {
             $this->updateAttachment('banner_ar', $input['banner_ar'], $product);
+        }
+        if (!empty($input['banner_rs'])) {
+            $this->updateAttachment('banner_rs', $input['banner_rs'], $product);
         }
         
         if (!empty($input['background_image'])) {
@@ -186,6 +216,9 @@ class ProductController extends Controller
         
         if (!empty($input['home_background_image_ar'])) {
             $this->updateAttachment('home_background_image_ar', $input['home_background_image'], $product);
+        }
+        if (!empty($input['home_background_image_rs'])) {
+            $this->updateAttachment('home_background_image_rs', $input['home_background_image'], $product);
         }
         
         

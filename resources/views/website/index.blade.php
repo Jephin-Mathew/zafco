@@ -91,69 +91,69 @@
             </ul>
         </div>
     </section>
-
-    <section class="expertise">
-        <div class="container-fluid text-center">
-            <h3 class="subtitle wow fadeInDown">
-				{{ $productHeadingContent->title }}
-			</h3>
-            {!! $productHeadingContent->description !!}
-        </div>
-        <div class="">
-            <section class="exp-wrapper">
-            
-            @isset($productList[0])
-            
-                <div class="content-hover-show" style="background-image: url({{url('/uploads')}}/{{ $productList[0]->home_background_image }});">
-                    <div class="exp-captions">
-                    	
-                        <h1>{{ $productList[0]->title }}</h1>
-                        <p>{!! $productList[0]->short_description !!}</p>
-                    </div>
-                </div>
-                @endisset
-                
-                 <div class="row d-none d-md-flex">
-                
-                
-                @foreach ($productList as $productItem)
-                
-                    <aside class="col-12 col-md-4 exp-boxes" data-image="{{url('/uploads')}}/{{ $productItem->home_background_image }}"
-                        style="background-image: url({{url('/uploads')}}/{{ $productItem->home_background_image }});">
-                        <a href="{{ route('product.details', $productItem->slug) }}"> 
-                        <div class="exp-captions">
-                            <h1>{{ $productItem->title }}</h1>
-                            <p class="font-para">{!! $productItem->short_description !!}</p>
-                        </div>
-                        
-                       <h4>{{ $productItem->title }}</h4>
-                       </a>
-                    </aside>
+{{-- ----------------------------------------battery , tyre lub------------------------- --}}
+<section class="expertise">
+    <div class="container-fluid text-center">
+        <h3 class="subtitle wow fadeInDown">
+            {{ $productHeadingContent->title }}
+        </h3>
+        {!! $productHeadingContent->description !!}
+    </div>
+    
+        <section class="exp-wrapper">
+            <div class="">
+        @isset($productList[0])
+        
+            <div class="content-hover-show" style="background-image: url({{url('/uploads')}}/{{ $productList[0]->home_background_image }});">
+                <div class="exp-captions">
                     
-                    @endforeach
+                    <h1>{{ $productList[0]->title }}</h1>
+                    <p>{!! $productList[0]->short_description !!}</p>
                 </div>
+            </div>
+            @endisset
+            
+             <div class="row d-none d-md-flex">
+            
+            
+            @foreach ($productList as $productItem)
+            
+                <aside class="col-12 col-md-4 exp-boxes" data-image="{{url('/uploads')}}/{{ $productItem->home_background_image }}"
+                    style="background-image: url({{url('/uploads')}}/{{ $productItem->home_background_image }});">
+                    <a href="{{ route('product.details', $productItem->slug) }}"> 
+                    <div class="exp-captions">
+                        <h1>{{ $productItem->title }}</h1>
+                        <p class="font-para">{!! $productItem->short_description !!}</p>
+                    </div>
+                    
+                   <h4>{{ $productItem->title }}</h4>
+                   </a>
+                </aside>
                 
-                <section class="expertise-carousel d-md-none">
-                 @foreach ($productList as $productItem)
-               
-                    <aside class="col-12 exp-boxes" data-image="{{url('/uploads')}}/{{ $productItem->home_background_image }}"
-                        style="background-image: url({{url('/uploads')}}/{{ $productItem->home_background_image }});">
-                      
-                       <a href="{{ route('product.details', $productItem->slug) }}"> 
-                        <div class="exp-captions">
-                            <h1>{{ $productItem->title }}</h1>
-                            <p class="font-para">{!! $productItem->short_description !!}</p>
-                        </div>
-                        <h4>Tyre</h4>
-                        </a>
-                    </aside>
-                    @endforeach
-                </section>
-                
+                @endforeach
+            </div>
+            
+            <section class="expertise-carousel d-md-none">
+             @foreach ($productList as $productItem)
+           
+                <aside class="col-12 exp-boxes" data-image="{{url('/uploads')}}/{{ $productItem->home_background_image }}"
+                    style="background-image: url({{url('/uploads')}}/{{ $productItem->home_background_image }});">
+                  
+                   <a href="{{ route('product.details', $productItem->slug) }}"> 
+                    <div class="exp-captions">
+                        <h1>{{ $productItem->title }}</h1>
+                        <p class="font-para">{!! $productItem->short_description !!}</p>
+                    </div>
+                    <h4>Tyre</h4>
+                    </a>
+                </aside>
+                @endforeach
             </section>
-        </div>
-    </section>
-
+            
+        </section>
+    </div>
+</section>
+{{-- -------------------------------------------------------------------------------- --}}
     <section class="our-brands">
         <div class="container-fluid text-center col-md-10">
             <h3 class="subtitle wow fadeInDown">{{ $brandHeadingContent->title }}</h3>

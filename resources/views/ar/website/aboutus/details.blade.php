@@ -260,6 +260,13 @@
     <?php }?>
 
    
+   
+
+    {{-- <x-website-layout>
+        @include('ar.website.aboutus.timeline')
+    </x-website-layout> --}}
+
+    <x-website-layout>
     <section class="about-timeline">
         <div class="year-wraps">
             <div class="timeline-carousel-years">
@@ -275,7 +282,7 @@
                     <div class="row">
                         <div class="col-12 col-md-4 col-lg-5">
                             <div class="timeline-year">
-                                 {{-- <span>{{ $milestoneItem->title }}</span>  --}}
+                                 
                             </div>
                         </div>
                         <div class="col-12 col-md-8 col-lg-7 timeline-caption-wrap">
@@ -293,10 +300,9 @@
               
         </div>
     </section>
+</x-website-layout>
 
 
-
-    
 
     {{-- <section class="about-timeline">
         <div class="timeline-carousel">

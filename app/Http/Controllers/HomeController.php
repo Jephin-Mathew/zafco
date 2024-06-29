@@ -17,18 +17,18 @@ use App\Models\Blog;
 class HomeController extends Controller
 {
     
-    public function changeLanguage(Request $request, string $language){
-        
+    public function changeLanguage(Request $request, string $language)
+    {
         $request->session()->put('site_lang', $language);
-     
         $value = $request->session()->get('site_lang');
-        
+    
         if($value == "ar"){
             return Redirect::route('/ar');
-        }else{
+        } elseif ($value == "rs") {
+            return Redirect::route('/rs');
+        } else {
             return Redirect::route('/');
         }
-        
     }
     
     /**

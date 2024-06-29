@@ -40,6 +40,7 @@ class CountryController extends Controller
         $country = Country::create([
             'title'       => $request->title,
             'title_ar'       => $request->title_ar,
+            'title_rs'       => $request->title_rs,
             'priority' => (!empty($request->priority))?$request->priority:1,
             'status' => (isset($request->status))?1:0,
             'created_at' => time(),
@@ -78,6 +79,7 @@ class CountryController extends Controller
            
             'title'       => $input['title'],
             'title_ar'       => $input['title_ar'],
+            'title_rs'       => $input['title_rs'],
             'priority' => (!empty($input['priority']))?$input['priority']:1,
             'status' => (isset($input['status']))?1:0,
             'updated_at' => time(),

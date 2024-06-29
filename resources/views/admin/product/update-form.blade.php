@@ -45,6 +45,12 @@
                 </div>
 
                 <div class="mt-4">
+                    <x-input-label for="title_rs" :value="__('Title (RS)')" />
+                    <x-text-input id="title_rs" class="block mt-1 w-full" type="text" name="title_rs" autofocus value="{{ $data->title_rs }}"/>
+                    <x-input-error :messages="$errors->get('title_rs')" class="mt-2" />
+                </div>
+
+                <div class="mt-4">
                     <x-input-label for="short_description" :value="__('Short Description')" />
                     <x-text-area name="short_description" id="short_description" value="{!! $data->short_description !!}"/>
                     <x-input-error :messages="$errors->get('short_description')" class="mt-2" />
@@ -55,6 +61,12 @@
                     <x-input-label for="short_description_ar" :value="__('Short Description Ar')" />
                     <x-text-area name="short_description_ar" id="short_description_ar" value="{!! $data->short_description_ar !!}"/>
                     <x-input-error :messages="$errors->get('short_description_ar')" class="mt-2" />
+                </div>
+
+                <div class="mt-4">
+                    <x-input-label for="short_description_rs" :value="__('Short Description Rs')" />
+                    <x-text-area name="short_description_rs" id="short_description_rs" value="{!! $data->short_description_rs !!}"/>
+                    <x-input-error :messages="$errors->get('short_description_rs')" class="mt-2" />
                 </div>
 
  <div class="mt-4">
@@ -78,6 +90,16 @@
                     @endif
                     
                 </div>
+                  <div class="mt-4">
+                    <x-input-label for="home_background_image_rs" :value="__('Home Background Image Rs')" />
+                    <x-file-input name="home_background_image_rs" id="home_background_image_rs" />
+                    <x-input-error :messages="$errors->get('home_background_image_rs')" class="mt-2" />
+                    
+                    @if(!empty($data->home_background_image_rs))
+                    <img src='{{url("/uploads")}}/{{ $data->home_background_image_rs}}' width="150px" height="150px">
+                    @endif
+                    
+                </div>
           
 
 
@@ -93,6 +115,11 @@
                     <x-input-label for="description_ar" :value="__('Description Ar')" />
                     <x-text-area name="description_ar" id="description_ar" value="{!! $data->short_description_ar !!}"/>
                     <x-input-error :messages="$errors->get('description_ar')" class="mt-2" />
+                </div>
+                <div class="mt-4">
+                    <x-input-label for="description_rs" :value="__('Description Rs')" />
+                    <x-text-area name="description_rs" id="description_rs" value="{!! $data->short_description_rs !!}"/>
+                    <x-input-error :messages="$errors->get('description_rs')" class="mt-2" />
                 </div>
 
 
@@ -114,6 +141,16 @@
                     
                     @if(!empty($data->image_ar))
                     <img src='{{url("/uploads")}}/{{ $data->image_ar}}' width="150px" height="150px">
+                    @endif
+                    
+                </div>
+                  <div class="mt-4">
+                    <x-input-label for="image_rs" :value="__('Image Rs')" />
+                    <x-file-input name="image_rs" id="image_rs" />
+                    <x-input-error :messages="$errors->get('image_rs')" class="mt-2" />
+                    
+                    @if(!empty($data->image_rs))
+                    <img src='{{url("/uploads")}}/{{ $data->image_rs}}' width="150px" height="150px">
                     @endif
                     
                 </div>
@@ -139,6 +176,16 @@
                     @endif
                 </div>
 
+				<div class="mt-4">
+                    <x-input-label for="banner_rs" :value="__('Banner RS')" />
+                    <x-file-input name="banner_rs" id="banner_rs" />
+                    <x-input-error :messages="$errors->get('banner_rs')" class="mt-2" />
+                    
+                    @if(!empty($data->banner_rs))
+                    <img src='{{url("/uploads")}}/{{ $data->banner_rs }}' width="150px" height="150px">
+                    @endif
+                </div>
+
                 
                 <div class="mt-4">
                     <x-input-label for="banner_title" :value="__('Banner Title')" />
@@ -150,6 +197,12 @@
                     <x-input-label for="banner_title_ar" :value="__('Banner Title (AR)')" />
                     <x-text-area id="banner_title_ar" class="block mt-1 w-full" type="text" name="banner_title_ar" autofocus value="{!! $data->banner_title_ar !!}"/>
                     <x-input-error :messages="$errors->get('banner_title_ar')" class="mt-2" />
+                </div>
+                                    
+                <div class="mt-4">
+                    <x-input-label for="banner_title_rs" :value="__('Banner Title (RS)')" />
+                    <x-text-area id="banner_title_rs" class="block mt-1 w-full" type="text" name="banner_title_rs" autofocus value="{!! $data->banner_title_rs !!}"/>
+                    <x-input-error :messages="$errors->get('banner_title_rs')" class="mt-2" />
                 </div>
                 
                 <div class="mt-4">
@@ -172,6 +225,16 @@
                     @endif
                 </div>
                 
+                 <div class="mt-4">
+                    <x-input-label for="background_image_rs" :value="__('Background Image RS')" />
+                    <x-file-input name="background_image_rs" id="background_image_rs" />
+                    <x-input-error :messages="$errors->get('background_image_rs')" class="mt-2" />
+                    
+                    @if(!empty($data->background_image_rs))
+                    <img src='{{url("/uploads")}}/{{ $data->background_image_rs }}' width="150px" height="150px">
+                    @endif
+                </div>
+                
                 
                 
                   <div class="mt-4">
@@ -187,6 +250,12 @@
                 </div>
                 
                 <div class="mt-4">
+                    <x-input-label for="our_brand_description_rs" :value="__('Our Brand Description RS')" />
+                    <x-text-area name="our_brand_description_rs" id="our_brand_description_rs" value="{!! $data->our_brand_description_rs !!}"/>
+                    <x-input-error :messages="$errors->get('our_brand_description_rs')" class="mt-2" />
+                </div>
+                
+                <div class="mt-4">
                     <x-input-label for="partner_brand_description" :value="__('Partner Brand Description')" />
                     <x-text-area name="partner_brand_description" id="partner_brand_description" value="{!! $data->partner_brand_description !!}"/>
                     <x-input-error :messages="$errors->get('partner_brand_description')" class="mt-2" />
@@ -196,6 +265,12 @@
                     <x-input-label for="partner_brand_description_ar" :value="__('Partner Brand Description AR')" />
                     <x-text-area name="partner_brand_description_ar" id="partner_brand_description_ar" value="{!! $data->partner_brand_description_ar !!}"/>
                     <x-input-error :messages="$errors->get('partner_brand_description_ar')" class="mt-2" />
+                </div>
+                
+                <div class="mt-4">
+                    <x-input-label for="partner_brand_description_rs" :value="__('Partner Brand Description RS')" />
+                    <x-text-area name="partner_brand_description_rs" id="partner_brand_description_rs" value="{!! $data->partner_brand_description_rs !!}"/>
+                    <x-input-error :messages="$errors->get('partner_brand_description_rs')" class="mt-2" />
                 </div>
                 
                 

@@ -27,8 +27,10 @@ use App\Http\Controllers\Admin\BrandProductWarrantyCardController;
 use App\Http\Controllers\Admin\CountryController;
 use App\Http\Controllers\SubscribeController;
 use App\Http\Controllers\Admin\EventController;
-
 use App\Http\Controllers\Admin\EventarController;
+use App\Http\Controllers\Admin\WallpaperController;
+use App\Http\Controllers\GalleryController;
+
 
 
 
@@ -125,6 +127,10 @@ Route::get('/support/contact-us', [SupportController::class, 'bcenquiry'])->name
 Route::get('/change-language/{lang}', [HomeController::class, 'changeLanguage'])->name('change-language');
 
 
+Route::get('/wallpapers', [GalleryController::class, 'index'])->name('wallpapers.index');
+Route::get('/wallpapers/{id}/download', [GalleryController::class, 'download'])->name('wallpapers.download');
+
+
 
 Route::get('/ar', [\App\Http\Controllers\Ar\HomeController::class,'index'])->name('/ar');
 
@@ -164,6 +170,31 @@ Route::get('/events', [\App\Http\Controllers\EventController::class, 'index'])->
 Route::get('/eventsar', [\App\Http\Controllers\EventController::class, 'indexar'])->name('eventar');
 // Route::get('/ar/eventsar', [\App\Http\Controllers\EventController::class, 'indexar'])->name('eventar');
 
+// -------------------------------------------------------------------------------------------------------------------
+
+Route::get('/rs', [\App\Http\Controllers\Rs\HomeController::class,'index'])->name('/rs');
+Route::get('/rs/brand/details/{slug}', [\App\Http\Controllers\Rs\BrandController::class, 'details'])->name('rs.brand.details');
+Route::get('/rs/blog', [\App\Http\Controllers\Rs\BlogController::class, 'index'])->name('rs.blog');
+Route::get('/rs/blog/details/{slug}', [\App\Http\Controllers\Rs\BlogController::class, 'details'])->name('rs.blog.details');
+Route::get('/rs/about-us/zafco-overview', [\App\Http\Controllers\Rs\AboutUsController::class, 'details'])->name('rs.about-us.overview');
+Route::get('/rs/about-us/vision-mission', [\App\Http\Controllers\Rs\AboutUsController::class, 'mission'])->name('rs.about-us.vision-mission');
+Route::get('/rs/about-us/life-at-zafco', [\App\Http\Controllers\Rs\AboutUsController::class, 'life'])->name('rs.about-us.life-at-zafco');
+Route::get('/rs/eventsrs', [\App\Http\Controllers\EventController::class, 'indexrs'])->name('eventrs');
+Route::get('/rs/about-us/life-at-zafco', [\App\Http\Controllers\Rs\AboutUsController::class, 'life'])->name('rs.about-us.life-at-zafco');
+Route::post('/rs/product/get-brand', [\App\Http\Controllers\Rs\ProductController::class, 'getBrandByProductId'])->name('rs.product.get-brand');
+Route::get('/rs/product/details/{slug}', [\App\Http\Controllers\Rs\ProductController::class, 'details'])->name('rs.product.details');
+Route::get('/rs/support/catalogue', [\App\Http\Controllers\Rs\SupportController::class, 'catalogue'])->name('rs.support.catalogue');
+Route::get('/rs/support/technicalinfo', [\App\Http\Controllers\Rs\SupportController::class, 'technicalinfo'])->name('rs.support.technicalinfo');
+Route::get('/rs/support/warranty-center', [\App\Http\Controllers\Rs\SupportController::class, 'warrantycenter'])->name('rs.support.warranty-center');
+Route::get('/rs/support/b2b-enquiry]', [\App\Http\Controllers\Rs\SupportController::class, 'bbenquiry'])->name('rs.support.b2b-enquiry');
+Route::get('/rs/support/b2c-enquiry]', [\App\Http\Controllers\Rs\SupportController::class, 'bcenquiry'])->name('rs.support.b2c-enquiry');
+Route::get('/rs/support/contact-us', [\App\Http\Controllers\Rs\SupportController::class, 'bcenquiry'])->name('rs.support.contact');
+Route::get('/rs/news', [\App\Http\Controllers\rs\NewsController::class, 'index'])->name('rs.news');
+Route::get('/rs/news/details/{slug}', [\App\Http\Controllers\Rs\NewsController::class, 'details'])->name('rs.news.details');
+Route::get('/rs/job-opening/details/{slug}', [\App\Http\Controllers\Rs\JobOpeningController::class, 'details'])->name('rs.job-opening.details');
+
+
+
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -185,6 +216,20 @@ Route::middleware('auth')->group(function () {
     Route::post('/admin/home-banner/update/{id}', [HomeBannerController::class, 'update'])->name('admin.home-banner.update');
     Route::get('/admin/home-banner/destroy/{id}', [HomeBannerController::class, 'destroy'])->name('admin.home-banner.destroy');
     
+
+
+
+    Route::get('/admin/wallpaper', [WallpaperController::class, 'index'])->name('admin.wallpaper');
+    Route::get('/admin/wallpaper/create', [WallpaperController::class, 'create'])->name('admin.wallpaper.create');
+    Route::post('/admin/wallpaper/store', [WallpaperController::class, 'store'])->name('admin.wallpaper.store');
+    Route::post('/admin/wallpaper/show', [WallpaperController::class, 'store'])->name('admin.wallpaper.show');
+    Route::get('/admin/wallpaper/edit/{id}', [WallpaperController::class, 'edit'])->name('admin.wallpaper.edit');
+    Route::put('/admin/wallpaper/update/{id}', [WallpaperController::class, 'update'])->name('admin.wallpaper.update');
+    Route::delete('/admin/wallpaper/destroy/{id}', [WallpaperController::class, 'destroy'])->name('admin.wallpaper.destroy');
+
+
+
+
     
     Route::get('/admin/country', [CountryController::class, 'index'])->name('admin.country');
     Route::get('/admin/country/create', [CountryController::class, 'create'])->name('admin.country.create');

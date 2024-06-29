@@ -13,6 +13,12 @@
                     <x-text-input id="title_ar" class="block mt-1 w-full" type="text" name="title_ar" autofocus value="{{ $data->title_ar }}"/>
                     <x-input-error :messages="$errors->get('title_ar')" class="mt-2" />
                 </div>
+                
+                <div class="mt-4">
+                    <x-input-label for="title_rs" :value="__('Title (RS)')" />
+                    <x-text-input id="title_rs" class="block mt-1 w-full" type="text" name="title_rs" autofocus value="{{ $data->title_rs }}"/>
+                    <x-input-error :messages="$errors->get('title_rs')" class="mt-2" />
+                </div>
 
                 <div class="mt-4">
                     <x-input-label for="short_description" :value="__('Short Description')" />
@@ -25,6 +31,12 @@
                     <x-input-label for="short_description_ar" :value="__('Short Description Ar')" />
                     <x-text-area name="short_description_ar" id="short_description_ar" value="{!! $data->short_description_ar !!}"/>
                     <x-input-error :messages="$errors->get('short_description_ar')" class="mt-2" />
+                </div>
+                
+                <div class="mt-4">
+                    <x-input-label for="short_description_rs" :value="__('Short Description Rs')" />
+                    <x-text-area name="short_description_rs" id="short_description_rs" value="{!! $data->short_description_rs !!}"/>
+                    <x-input-error :messages="$errors->get('short_description_rs')" class="mt-2" />
                 </div>
 
   <div class="mt-4">
@@ -45,6 +57,19 @@
                     
                     @if(!empty($data->thumbnail_image_ar))
                     <img src='{{url("/uploads")}}/{{ $data->image_ar}}' width="150px" height="150px">
+                    @endif
+                    
+                </div>
+                    
+                </div>
+                
+                  <div class="mt-4">
+                    <x-input-label for="image_rs" :value="__('Image Rs')" />
+                    <x-file-input name="image_rs" id="image_rs" />
+                    <x-input-error :messages="$errors->get('image_rs')" class="mt-2" />
+                    
+                    @if(!empty($data->thumbnail_image_rs))
+                    <img src='{{url("/uploads")}}/{{ $data->image_rs}}' width="150px" height="150px">
                     @endif
                     
                 </div>
@@ -70,6 +95,16 @@
                     @endif
                 </div>
 
+				<div class="mt-4">
+                    <x-input-label for="image_two_rs" :value="__('Image Two RS')" />
+                    <x-file-input name="image_two_rs" id="image_two_rs" />
+                    <x-input-error :messages="$errors->get('image_two_rs')" class="mt-2" />
+                    
+                    @if(!empty($data->image_two_rs))
+                    <img src='{{url("/uploads")}}/{{ $data->image_two_rs}}' width="150px" height="150px">
+                    @endif
+                </div>
+
                 <div class="mt-4">
                     <x-input-label for="description" :value="__('Description')" />
                     <x-text-area name="description" id="description" value="{!! $data->description !!}"/>
@@ -83,6 +118,12 @@
                 </div>
                 
                 <div class="mt-4">
+                    <x-input-label for="description_rs" :value="__('Description Rs')" />
+                    <x-text-area name="description_rs" id="description_rs" value="{!! $data->description_rs !!}"/>
+                    <x-input-error :messages="$errors->get('description_rs')" class="mt-2" />
+                </div>
+                
+                <div class="mt-4">
                     <x-input-label for="description_two" :value="__('Description Two')" />
                     <x-text-area name="description_two" id="description_two" value="{!! $data->description_two !!}"/>
                     <x-input-error :messages="$errors->get('description_two')" class="mt-2" />
@@ -92,6 +133,12 @@
                     <x-input-label for="description_two_ar" :value="__('Description Two AR')" />
                     <x-text-area name="description_two_ar" id="description_two_ar" value="{!! $data->description_two_ar !!}"/>
                     <x-input-error :messages="$errors->get('description_two_ar')" class="mt-2" />
+                </div>
+                
+                <div class="mt-4">
+                    <x-input-label for="description_two_rs" :value="__('Description Two RS')" />
+                    <x-text-area name="description_two_rs" id="description_two_rs" value="{!! $data->description_two_rs !!}"/>
+                    <x-input-error :messages="$errors->get('description_two_rs')" class="mt-2" />
                 </div>
                 
                 <div class="flex items-center justify-end mt-4">

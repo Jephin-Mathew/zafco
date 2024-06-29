@@ -15,6 +15,11 @@
                     <x-text-input id="title_ar" class="block mt-1 w-full" type="text" name="title_ar" autofocus value="{{ old('title_ar') }}"/>
                     <x-input-error :messages="$errors->get('title_ar')" class="mt-2" />
                 </div>
+                <div class="mt-4">
+                    <x-input-label for="title_rs" :value="__('Title (RS)')" />
+                    <x-text-input id="title_rs" class="block mt-1 w-full" type="text" name="title_rs" autofocus value="{{ old('title_rs') }}"/>
+                    <x-input-error :messages="$errors->get('title_rs')" class="mt-2" />
+                </div>
 
                 <div class="mt-4">
                     <x-input-label for="short_description" :value="__('Short Description')" />
@@ -30,6 +35,13 @@
                 </div>
 
                 <div class="mt-4">
+                    <x-input-label for="short_description_rs" :value="__('Short Description Rs')" />
+                    <x-text-area placeholder="Add description" name="short_description_rs" id="short_description_rs" value="{{ old('short_description_rs') }}"/>
+                    <x-input-error :messages="$errors->get('short_description_rs')" class="mt-2" />
+                </div>
+
+
+                <div class="mt-4">
                     <x-input-label for="banner" :value="__('Image')" />
                     <x-file-input name="banner" id="banner" />
                     <x-input-error :messages="$errors->get('banner')" class="mt-2" />
@@ -38,6 +50,11 @@
 				<div class="mt-4">
                     <x-input-label for="banner_ar" :value="__('Image AR')" />
                     <x-file-input name="banner_ar" id="banner_ar" />
+                    <x-input-error :messages="$errors->get('banner_ar')" class="mt-2" />
+                </div>
+				<div class="mt-4">
+                    <x-input-label for="banner_ar" :value="__('Image RS')" />
+                    <x-file-input name="banner_ar" id="banner_rs" />
                     <x-input-error :messages="$errors->get('banner_ar')" class="mt-2" />
                 </div>
 

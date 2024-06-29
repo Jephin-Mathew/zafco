@@ -46,6 +46,12 @@
                     <x-text-input id="title_ar" class="block mt-1 w-full" type="text" name="title_ar" autofocus value="{{ $data->title_ar}}"/>
                     <x-input-error :messages="$errors->get('title_ar')" class="mt-2" />
                 </div>
+                
+                <div class="mt-4">
+                    <x-input-label for="title_rs" :value="__('Title (RS)')" />
+                    <x-text-input id="title_rs" class="block mt-1 w-full" type="text" name="title_rs" autofocus value="{{ $data->title_rs}}"/>
+                    <x-input-error :messages="$errors->get('title_rs')" class="mt-2" />
+                </div>
               
               
               
@@ -67,6 +73,17 @@
                     
                     @if(!empty($data->thumbnail_image_ar))
                     <img src='{{url("/uploads")}}/{{ $data->thumbnail_image_ar} }' width="150px" height="150px">
+                    @endif
+                    
+                </div>
+                
+                  <div class="mt-4">
+                    <x-input-label for="thumbnail_image_rs" :value="__('Thumbnail Image Rs')" />
+                    <x-file-input name="thumbnail_image_rs" id="thumbnail_image_rs" />
+                    <x-input-error :messages="$errors->get('thumbnail_image_rs')" class="mt-2" />
+                    
+                    @if(!empty($data->thumbnail_image_rs))
+                    <img src='{{url("/uploads")}}/{{ $data->thumbnail_image_rs} }' width="150px" height="150px">
                     @endif
                     
                 </div>

@@ -15214,7 +15214,8 @@
  
  @media(min-width: 768px) {
      .expertise .exp-wrapper .exp-boxes {
-         background-image: unset !important
+         background-image: unset !important;
+         border-right: 1px solid rgba(109, 110, 113, .5);
      }
  }
  

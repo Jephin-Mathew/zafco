@@ -42,8 +42,10 @@ class HomeBannerController extends Controller
         $banner = HomeBanner::create([
             'title'       => $request->title,
             'title_ar'       => $request->title_ar,
+            'title_rs' => $request->title_rs,
             'short_description' => $request->short_description,
             'short_description_ar' => $request->short_description_ar,
+            'short_description_rs' => $request->short_description_rs,
             'priority' => $request->priority,
             'status' => (isset($request->status))?1:0,
             'created_at' => time(),
@@ -56,6 +58,9 @@ class HomeBannerController extends Controller
         
         if ($request->file('banner_ar')) {
             $this->storeAttachment('banner_ar', $request, $banner);
+        }
+        if ($request->file('banner_rs')) {
+            $this->storeAttachment('banner_rs', $request, $banner);
         }
         
         return redirect(route('admin.home-banner'));
@@ -90,6 +95,7 @@ class HomeBannerController extends Controller
         $request->validate([
             'title' => 'required',
             'title_ar' => 'required',
+            'title_rs' => 'required',
         ]);
         
         $input = $request->all();
@@ -98,8 +104,10 @@ class HomeBannerController extends Controller
         $homeBanner->update([
             'title'       => $input['title'],
             'title_ar'       => $input['title_ar'],
+            'title_rs'        =>$input['title_rs'],
             'short_description' => $input['short_description'],
             'short_description_ar' => $input['short_description_ar'],
+            'short_description_rs' => $input['short_description_rs'],
             'priority' => $input['priority'],
             'status' => (isset($input['status']))?1:0,
             'updated_at' => time(),
@@ -113,6 +121,9 @@ class HomeBannerController extends Controller
         
         if (!empty($input['banner_ar'])) {
             $this->updateAttachment('banner_ar', $input['banner_ar'], $homeBanner);
+        }
+        if (!empty($input['banner_rs'])) {
+            $this->updateAttachment('banner_rs', $input['banner_rs'], $homeBanner);
         }
         
         return redirect()->route('admin.home-banner')

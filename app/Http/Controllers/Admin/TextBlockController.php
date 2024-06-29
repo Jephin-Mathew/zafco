@@ -43,8 +43,10 @@ class TextBlockController extends Controller
             'section'       => $request->section,
             'title'       => $request->title,
             'title_ar'       => $request->title_ar,
+            'title_rs'       => $request->title_rs,
             'description' => $request->description,
             'description_ar' => $request->description_ar,
+            'description_rs' => $request->description_rs,
             'created_at' => time(),
             'updated_at' => time(),
         ]);
@@ -55,6 +57,9 @@ class TextBlockController extends Controller
         
         if ($request->file('image_ar')) {
             $this->storeAttachment('image_ar', $request, $banner);
+        }
+        if ($request->file('image_rs')) {
+            $this->storeAttachment('image_rs', $request, $banner);
         }
         
         return redirect(route('admin.textblock'));
@@ -86,8 +91,10 @@ class TextBlockController extends Controller
             'section'       => $input['section'],
             'title'       => $input['title'],
             'title_ar'       => $input['title_ar'],
+            'title_rs'       => $input['title_rs'],
             'description' => $input['description'],
             'description_ar' => $input['description_ar'],
+            'description_rs' => $input['description_rs'],
             'updated_at' => time(),
             
         ]);
@@ -99,6 +106,9 @@ class TextBlockController extends Controller
         
         if (!empty($input['image_ar'])) {
             $this->updateAttachment('image_ar', $input['image_ar'], $homeBanner);
+        }
+        if (!empty($input['image_rs'])) {
+            $this->updateAttachment('image_rs', $input['image_rs'], $homeBanner);
         }
         
         return redirect()->route('admin.textblock')
@@ -142,10 +152,11 @@ class TextBlockController extends Controller
         
         $d1=$input['description'];
         $d2=$input['description_ar'];
+        $d3=$input['description_rs'];
            
             
        
-        DB::update('update privacy set description = ? , description_ar=? where id = ?',[$d1,$d2,$id]);
+        DB::update('update privacy set description = ? , description_ar=? , description_rs=? where id = ?',[$d1,$d2,$d3,$id]);
         return redirect()->route('admin.addprivacy')
         ->with('success','Privacy policy updated successfully');
     }

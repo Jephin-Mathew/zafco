@@ -40,6 +40,11 @@
                     <x-text-input id="title_ar" class="block mt-1 w-full" type="text" name="title_ar" autofocus value="{{ old('title_ar') }}"  />
                     <x-input-error :messages="$errors->get('title_ar')" class="mt-2" />
                 </div>
+                <div class="mt-4">
+                    <x-input-label for="title_rs" :value="__('Title (RS)')" />
+                    <x-text-input id="title_rs" class="block mt-1 w-full" type="text" name="title_rs" autofocus value="{{ old('title_rs') }}"  />
+                    <x-input-error :messages="$errors->get('title_rs')" class="mt-2" />
+                </div>
 
 
                 <div class="mt-4">
@@ -52,6 +57,11 @@
                     <x-input-label for="locar" :value="__('Loaction and time Arabic')" />
                     <x-text-input id="locar" class="block mt-1 w-full" type="text" name="locar" placeholder="Example: California Ave, Los Angeless CA 7:00 pm - 8:00 pm" autofocus value="{{ old('locar') }}" />
                     <x-input-error :messages="$errors->get('locar')" class="mt-2" />
+                </div>
+                <div class="mt-4">
+                    <x-input-label for="locrs" :value="__('Loaction and time Russia')" />
+                    <x-text-input id="locrs" class="block mt-1 w-full" type="text" name="locrs" placeholder="Example: California Ave, Los Angeless CA 7:00 pm - 8:00 pm" autofocus value="{{ old('locrs') }}" />
+                    <x-input-error :messages="$errors->get('locrs')" class="mt-2" />
                 </div>
 
                 <div class="mt-4">
@@ -83,6 +93,11 @@
                     <x-input-label for="short_description_ar" :value="__('Short Description Ar')" />
                     <x-text-area placeholder="Add description" name="short_description_ar" id="short_description_ar" value="{{ old('short_description_ar') }}"  required/>
                     <x-input-error :messages="$errors->get('short_description_ar')" class="mt-2" />
+                </div>
+                <div class="mt-4">
+                    <x-input-label for="short_description_rs" :value="__('Short Description Rs')" />
+                    <x-text-area placeholder="Add description" name="short_description_ar" id="short_description_rs" value="{{ old('short_description_rs') }}"  required/>
+                    <x-input-error :messages="$errors->get('short_description_rs')" class="mt-2" />
                 </div>
 
   				<div class="mt-4">
@@ -127,6 +142,11 @@
                     <x-input-label for="description_ar" :value="__('Description Ar')" />
                     <x-text-area name="description_ar" id="description_ar" value="{{ old('description_ar') }}"/>
                     <x-input-error :messages="$errors->get('description_ar')" class="mt-2" />
+                </div>
+                <div class="mt-4">
+                    <x-input-label for="description_rs" :value="__('Description Rs')" />
+                    <x-text-area name="description_rs" id="description_rs" value="{{ old('description_rs') }}"/>
+                    <x-input-error :messages="$errors->get('description_rs')" class="mt-2" />
                 </div>
                 
                 

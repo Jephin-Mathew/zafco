@@ -74,51 +74,61 @@
             </ul>
         </div>
     </section>
+{{-- ------------------------------------------------battery,tyre,lub ------------------------------- --}}
+<section class="expertise">
+    <div class="container-fluid text-center">
+        <h3 class="subtitle wow fadeInDown">
+            {{ $productHeadingContent->title_ar }}
+        </h3>
+        {!! $productHeadingContent->description_ar !!}
+    </div>
 
-    <section class="expertise">
-        <div class="container-fluid text-center">
-            <h3 class="subtitle wow fadeInDown">
-				{{ $productHeadingContent->title_ar }}
-			</h3>
-            {!! $productHeadingContent->description_ar !!}
-        </div>
+    <section class="exp-wrapper">
         <div class="">
-            <section class="exp-wrapper">
-            
             @isset($productList[0])
-            
-                <div class="content-hover-show" style="background-image: url({{url('/uploads')}}/{{ $productList[0]->home_background_image }});">
-                    <div class="exp-captions">
-                    	
-                        <h1>{{ $productList[0]->title_ar }}</h1>
-                        <p>{!! $productList[0]->short_description_ar !!}</p>
-                    </div>
+            <div class="content-hover-show" style="background-image: url({{url('/uploads')}}/{{ $productList[0]->home_background_image }});">
+                <div class="exp-captions">
+                    <h1>{{ $productList[0]->title_ar }}</h1>
+                    <p>{!! $productList[0]->short_description_ar !!}</p>
                 </div>
-                @endisset
-                
-                <div class="row">
-                
-                
+            </div>
+            @endisset
+
+            <div class="row d-none d-md-flex">
                 @foreach ($productList as $productItem)
-                
-                    <aside class="col-12 col-md-4 exp-boxes" data-image="{{url('/uploads')}}/{{ $productItem->home_background_image }}"
-                        style="background-image: url({{url('/uploads')}}/{{ $productItem->home_background_image }});">
-                        <a href="{{ route('product.details', $productItem->slug) }}">
+                <aside class="col-12 col-md-4 exp-boxes" data-image="{{url('/uploads')}}/{{ $productItem->home_background_image }}"
+                    style="background-image: url({{url('/uploads')}}/{{ $productItem->home_background_image }}); background-image: unset !important; border-right: 1px solid rgba(109, 110, 113, .5);">
+                    <a href="{{ route('product.details', $productItem->slug) }}">
                         <div class="exp-captions">
                             <h1>{{ $productItem->title_ar }}</h1>
                             <p class="font-para">{!! $productItem->short_description_ar !!}</p>
                         </div>
-                        
-                       <a href="{{ route('ar.product.details', $productItem->slug) }}"> 
-                       <h4>{{ $productItem->title_ar }}</h4></a>
-                    </aside>
-                    
-                    @endforeach
-                </div>
-            </section>
-        </div>
-    </section>
+                        <h4>{{ $productItem->title_ar }}</h4>
+                    </a>
+                </aside>
+                @endforeach
+            </div>
 
+            <section class="expertise-carousel d-md-none">
+                @foreach ($productList as $productItem)
+                <aside class="col-12 exp-boxes" data-image="{{url('/uploads')}}/{{ $productItem->home_background_image }}"
+                    style="background-image: url({{url('/uploads')}}/{{ $productItem->home_background_image }});">
+                    <a href="{{ route('product.details', $productItem->slug) }}">
+                        <div class="exp-captions">
+                            <h1>{{ $productItem->title_ar }}</h1>
+                            <p class="font-para">{!! $productItem->short_description_ar !!}</p>
+                        </div>
+                        <h4>Tyre</h4>
+                    </a>
+                </aside>
+                @endforeach
+            </section>
+
+    </section>
+    </div>
+</section>
+
+{{-- -------------------------------------------------------------- --}}
     <section class="our-brands">
         <div class="container-fluid text-center col-md-10">
             <h3 class="subtitle wow fadeInDown">{{ $brandHeadingContent->title_ar }}</h3>

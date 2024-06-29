@@ -117,6 +117,7 @@ var CKBUILDER_CONFIG = {
 	languages : {
 		'af' : 1,
 		'ar' : 1,
+		// 'rs' : 1,
 		'az' : 1,
 		'bg' : 1,
 		'bn' : 1,

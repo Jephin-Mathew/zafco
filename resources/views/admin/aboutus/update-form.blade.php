@@ -15,6 +15,11 @@
                     <x-text-input id="title_ar" class="block mt-1 w-full" type="text" name="title_ar" autofocus value="{{ $data->title_ar }}"/>
                     <x-input-error :messages="$errors->get('title_ar')" class="mt-2" />
                 </div>
+                <div class="mt-4">
+                    <x-input-label for="title_rs" :value="__('Title (RS)')" />
+                    <x-text-input id="title_rs" class="block mt-1 w-full" type="text" name="title_rs" autofocus value="{{ $data->title_rs }}"/>
+                    <x-input-error :messages="$errors->get('title_rs')" class="mt-2" />
+                </div>
 
                 <div class="mt-4">
                     <x-input-label for="short_description" :value="__('Short Description')" />
@@ -27,6 +32,11 @@
                     <x-input-label for="short_description_ar" :value="__('Short Description Ar')" />
                     <x-text-area placeholder="Add description" name="short_description_ar" id="short_description_ar" value="{!! $data->short_description_ar !!}"/>
                     <x-input-error :messages="$errors->get('short_description_ar')" class="mt-2" />
+                </div>
+                <div class="mt-4">
+                    <x-input-label for="short_description_rs" :value="__('Short Description Rs')" />
+                    <x-text-area placeholder="Add description" name="short_description_ar" id="short_description_rs" value="{!! $data->short_description_rs !!}"/>
+                    <x-input-error :messages="$errors->get('short_description_rs')" class="mt-2" />
                 </div>
 
   <div class="mt-4">
@@ -47,6 +57,16 @@
                     
                     @if(!empty($data->thumbnail_image_ar))
                     <img src='{{url("/uploads")}}/{{ $data->image_ar}}' width="150px" height="150px">
+                    @endif
+                    
+                </div>
+                  <div class="mt-4">
+                    <x-input-label for="image_rs" :value="__('Image Rs')" />
+                    <x-file-input name="image_rs" id="image_rs" />
+                    <x-input-error :messages="$errors->get('image_rs')" class="mt-2" />
+                    
+                    @if(!empty($data->thumbnail_image_rs))
+                    <img src='{{url("/uploads")}}/{{ $data->image_rs}}' width="150px" height="150px">
                     @endif
                     
                 </div>
@@ -71,6 +91,15 @@
                     <img src='{{url("/uploads")}}/{{ $data->image_two_ar}}' width="150px" height="150px">
                     @endif
                 </div>
+				<div class="mt-4">
+                    <x-input-label for="image_two_rs" :value="__('Image Two RS')" />
+                    <x-file-input name="image_two_rs" id="image_two_rs" />
+                    <x-input-error :messages="$errors->get('image_two_rs')" class="mt-2" />
+                    
+                    @if(!empty($data->image_two_rs))
+                    <img src='{{url("/uploads")}}/{{ $data->image_two_rs}}' width="150px" height="150px">
+                    @endif
+                </div>
 
                 
                 <div class="mt-4">
@@ -83,6 +112,11 @@
                     <x-input-label for="description_ar" :value="__('Description Ar')" />
                     <x-text-area name="description_ar" id="description_ar" value="{!! $data->description_ar !!}"/>
                     <x-input-error :messages="$errors->get('description_ar')" class="mt-2" />
+                </div>
+                <div class="mt-4">
+                    <x-input-label for="description_rs" :value="__('Description Rs')" />
+                    <x-text-area name="description_rs" id="description_rs" value="{!! $data->description_rs !!}"/>
+                    <x-input-error :messages="$errors->get('description_rs')" class="mt-2" />
                 </div>
                 
                 
@@ -98,6 +132,11 @@
                     <x-text-area name="description_one_ar" id="description_one_ar" value="{!! $data->description_one_ar !!}"/>
                     <x-input-error :messages="$errors->get('description_one_ar')" class="mt-2" />
                 </div>
+                  <div class="mt-4">
+                    <x-input-label for="description_one_rs" :value="__('Description One Rs')" />
+                    <x-text-area name="description_one_rs" id="description_one_rs" value="{!! $data->description_one_rs !!}"/>
+                    <x-input-error :messages="$errors->get('description_one_rs')" class="mt-2" />
+                </div>
                 
                 
                 <div class="mt-4">
@@ -111,6 +150,11 @@
                     <x-text-area name="description_two_ar" id="description_two_ar" value="{!! $data->description_two_ar !!}"/>
                     <x-input-error :messages="$errors->get('description_two_ar')" class="mt-2" />
                 </div>
+                <div class="mt-4">
+                    <x-input-label for="description_two_rs" :value="__('Description Two RS')" />
+                    <x-text-area name="description_two_rs" id="description_two_rs" value="{!! $data->description_two_rs !!}"/>
+                    <x-input-error :messages="$errors->get('description_two_rs')" class="mt-2" />
+                </div>
                 
                 
                 <div class="mt-4">
@@ -123,6 +167,11 @@
                     <x-input-label for="description_three_ar" :value="__('Description Three AR')" />
                     <x-text-area name="description_three_ar" id="description_three_ar" value="{!! $data->description_three_ar !!}"/>
                     <x-input-error :messages="$errors->get('description_three_ar')" class="mt-2" />
+                </div>
+                <div class="mt-4">
+                    <x-input-label for="description_three_rs" :value="__('Description Three RS')" />
+                    <x-text-area name="description_three_rs" id="description_three_rs" value="{!! $data->description_three_rs !!}"/>
+                    <x-input-error :messages="$errors->get('description_three_rs')" class="mt-2" />
                 </div>
                
                 

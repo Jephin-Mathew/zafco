@@ -93,6 +93,42 @@ class EventController extends Controller
                  'subcontent' => $subcontent
             ]);
     }
+    public function indexrs(Request $request): View
+    {
+        
+        $productList = Product::where('status', '=', 1)
+        ->orderBy('priority')
+        ->get();
+        
+        $brandList = Brand::where('status', '=', 1)
+        ->orderBy('priority')
+        ->get();
+        
+        $blogList = Event::where('status', '=', 1)
+        ->orderBy('priority')
+        ->get();
+        
+        $content =Event::where('status', '=', 1)
+        ->where('featured',1)
+        ->first();
+        
+        $subcontent = Textblock::find(21);
+        
+        // return view('website.blog.index', [
+        //     'blogList' => $blogList
+        //     , 'productList' => $productList
+        //     , 'content' => $content
+        //     , 'subcontent' => $subcontent
+        //     , 'brandList' => $brandList
+        // ]);
+        return view('website.eventrs.index', [
+            'blogList' => $blogList,
+                'productList' => $productList
+                , 'brandList' => $brandList
+                , 'content' => $content,
+                 'subcontent' => $subcontent
+            ]);
+    }
 
 
     public function details($slug,$id,Request $request): View
@@ -158,6 +194,40 @@ class EventController extends Controller
         ->get();
         
         return view('website.eventar.details', [
+             'productList' => $productList
+            , 'blogDetails' => $blogDetails
+            , 'relatedBlogList' => $relatedBlogList
+            , 'brandList' => $brandList
+            , 'list' => $list
+        ]);
+    }
+    public function detailsrs($slug,$id,Request $request): View
+    {
+         
+        $productList = Product::where('status', '=', 1)
+        ->orderBy('priority')
+        ->get();
+        
+        $brandList = Brand::where('status', '=', 1)
+        ->orderBy('priority')
+        ->get();
+        
+        
+        $blogDetails = Event::where('status', '=', 1)
+        ->where('slug', '=', $slug)
+        ->first();
+
+        $list = Eventimg::where('status', '=', 0)
+        ->where('event', '=', $id)->get();;
+
+        
+        
+        $relatedBlogList = Event::where('status', '=', 1)
+            ->where("id", "!=", $blogDetails->id)
+        ->orderBy('priority')
+        ->get();
+        
+        return view('website.eventrs.details', [
              'productList' => $productList
             , 'blogDetails' => $blogDetails
             , 'relatedBlogList' => $relatedBlogList

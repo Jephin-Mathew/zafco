@@ -18,10 +18,13 @@ class HomeBanner extends Model
     protected $fillable = [
         'title',
         'title_ar',
+        'title_rs',
         'short_description',
         'short_description_ar',
+        'short_description_rs',
         'banner',
         'banner_ar',
+        'banner_rs',
         'priority',
         'status',
         'created_at',

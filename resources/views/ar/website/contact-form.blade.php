@@ -7,7 +7,10 @@
 		<!-- {{-- <div class="logo">
 			<img src="https://www.zafco.com/images/logo1.png"  alt="Invalid Image">
 		 </div> --}} --> 
-	<div class="zf-templateWidth"><form action='https://forms.zohopublic.com/zafcofzco/form/Test/formperma/tTmbVfQ4NzH1loyfafFw5xKFqrUW-FDMMZYXs_cSsnk/htmlRecords/submit' name='form' method='POST' onSubmit='javascript:document.charset="UTF-8"; return zf_ValidateAndSubmit();' accept-charset='UTF-8' enctype='multipart/form-data' id='form'><input type="hidden" name="zf_referrer_name" value=""><!-- To Track referrals , place the referrer name within the " " in the above hidden input field -->
+	<div class="zf-templateWidth"><form action='https://forms.zohopublic.com/zafcofzco/form/Test/formperma/tTmbVfQ4NzH1loyfafFw5xKFqrUW-FDMMZYXs_cSsnk/htmlRecords/submit' name='form' method='POST'onSubmit='javascript:document.charset="UTF-8"; zf_ValidateAndSubmit(); return false;'
+		accept-charset='UTF-8' enctype='multipart/form-data' id='form'>
+
+		<input type="hidden" name="zf_referrer_name" value=""><!-- To Track referrals , place the referrer name within the " " in the above hidden input field -->
 	<input type="hidden" name="zf_redirect_url" value=""><!-- To redirect to a specific page after record submission , place the respective url within the " " in the above hidden input field -->
 	<input type="hidden" name="zc_gad" value=""><!-- If GCLID is enabled in Zoho CRM Integration, click details of AdWords Ads will be pushed to Zoho CRM -->
 	<div class="zf-templateWrapper"><!---------template Header Starts Here---------->
@@ -555,6 +558,7 @@
 </form></div><!-- 'zf-templateWidth' ends -->
 </div><!-- 'zf-templateWidth' ends -->
 </div>
+
 {{-- -------------------------------------------------------------------------------------------------------------------- --}}
 
 
@@ -751,6 +755,102 @@ function toggleTextAr(checkb,descrp) {
         option.textContent = value;
         return option;
     }    
+
+// ----------prevent form submission--------------
+
+	// document.forms['form'].addEventListener('submit', zf_ValidateAndSubmit);
+
+    //     function zf_ValidateAndSubmit(e){
+    //         e.preventDefault(); // Prevent the default form submission
+
+    //         if(zf_CheckMandatory()){
+    //             if(zf_ValidCheck()){
+    //                 if(isSalesIQIntegrationEnabled){
+    //                     zf_addDataToSalesIQ();
+    //                 }
+                    
+    //                 alert("Success"); 
+    //                 return false; // Prevent the form from submitting
+    //             } else {
+    //                 return false;
+    //             }
+    //         } else {
+    //             return false;
+    //         }
+    //     }
+
+	// document.forms['form'].addEventListener('submit', zf_ValidateAndSubmit);
+
+// 	function zf_ValidateAndSubmit(e){
+//     e.preventDefault(); // Prevent the default form submission
+
+//     if(zf_CheckMandatory()){
+//         if(zf_ValidCheck()){
+//             if(isSalesIQIntegrationEnabled){
+//                 zf_addDataToSalesIQ();
+//             }
+
+//             // Manually submit the form data
+//             var formData = new FormData(e.target);
+//             fetch(e.target.action, {
+//                 method: 'POST',
+//                 body: formData
+//             }).then(function(response) {
+//                 if (response.ok) {
+//                     // If the submission was successful, display the success message
+//                     alert("Arabic success message !");
+//                 } else {
+//                     // If the submission failed, display an error message
+//                     alert("There was an error submitting the form.");
+//                 }
+//             });
+
+//             return false; // Prevent the form from submitting
+//         } else {
+//             return false;
+//         }
+//     } else {
+//         return false;
+//     }
+// }
+
+
+
+
+function zf_ValidateAndSubmit(e){
+    e.preventDefault(); // Prevent the default form submission
+
+    if(zf_CheckMandatory()){
+        if(zf_ValidCheck()){
+            if(isSalesIQIntegrationEnabled){
+                zf_addDataToSalesIQ();
+            }
+
+            // Manually submit the form data
+            var formData = new FormData(e.target);
+            fetch(e.target.action, {
+                method: 'POST',
+                body: formData
+            }).then(function(response) {
+                if (response.ok) {
+                    // If the submission was successful, display the success message
+                    console.log("Form submitted successfully");
+                    alert("Success");
+                } else {
+                    // If the submission failed, display an error message
+                    console.log("Form submission failed");
+                    alert("There was an error submitting the form.");
+                }
+            });
+
+            return false; // Prevent the form from submitting
+        } else {
+            return false;
+        }
+    } else {
+        return false;
+    }
+}
 </script>
 
 

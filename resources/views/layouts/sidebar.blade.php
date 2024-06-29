@@ -289,6 +289,21 @@
             </li>
           </ul>
         </li>
+
+
+        <li class="nav-group"><a class="nav-link nav-group-toggle" href="#">
+          <svg class="nav-icon">
+            <use xlink:href="/assets/admin/vendors/@coreui/icons/svg/free.svg#cil-puzzle"></use>
+          </svg> Wallpaper</a>
+        <ul class="nav-group-items">
+          <li class="nav-item">
+            <a class="nav-link {{ request()->routeIs('admin.wallpaper')?'active':'' }}" href="{{ route('admin.wallpaper') }}">
+              <span class="nav-icon"></span> 
+              Wallpaper
+            </a>
+          </li>
+        </ul>
+      </li>
          
         
          

@@ -57,6 +57,7 @@ class BrandCatalogueController extends Controller
             'brand_id'       => $request->brand_id,
             'title'       => $request->title,
             'title_ar'       => $request->title_ar,
+            'title_rs'       => $request->title_rs,
             
             'priority' => (!empty($request->priority))?$request->priority:1,
             'status' => (isset($request->status))?1:0,
@@ -70,6 +71,10 @@ class BrandCatalogueController extends Controller
         
         if ($request->file('thumbnail_image_ar')) {
             $this->storeAttachment('thumbnail_image_ar', $request, $data);
+        }
+        
+        if ($request->file('thumbnail_image_rs')) {
+            $this->storeAttachment('thumbnail_image_rs', $request, $data);
         }
         
         if ($request->file('filename')) {
@@ -116,6 +121,7 @@ class BrandCatalogueController extends Controller
             'brand_id'       => $input['brand_id'],
             'title'       => $input['title'],
             'title_ar'       => $input['title_ar'],
+            'title_rs'       => $input['title_rs'],
             'priority' => (!empty($input['priority']))?$input['priority']:1,
             'status' => (isset($input['status']))?1:0,
             'updated_at' => time(),
@@ -130,6 +136,10 @@ class BrandCatalogueController extends Controller
         
         if (!empty($input['thumbnail_image_ar'])) {
             $this->updateAttachment('thumbnail_image_ar', $input['thumbnail_image_ar'], $data);
+        }
+        
+        if (!empty($input['thumbnail_image_rs'])) {
+            $this->updateAttachment('thumbnail_image_rs', $input['thumbnail_image_rs'], $data);
         }
         
         if (!empty($input['filename'])) {

@@ -108,6 +108,7 @@
                                             
                                             English</span></a></li>
                                             <li><a class="dropdown-item" href="{{ route('change-language', 'ar') }}"><span>Arabic</span></a></li>
+                                            <li><a class="dropdown-item" href="{{ route('change-language', 'rs') }}"><span>Russian</span></a></li>
                                         </ul>
                                     </div>
                                 </div>  

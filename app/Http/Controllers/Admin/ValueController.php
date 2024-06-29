@@ -42,8 +42,10 @@ class ValueController extends Controller
         $Value = Value::create([
             'title'       => $request->title,
             'title_ar'       => $request->title_ar,
+            'title_rs'       => $request->title_rs,
             'description'       => $request->description,
             'description_ar'       => $request->description_ar,
+            'description_rs'       => $request->description_rs,
             
             'priority' => (!empty($request->priority))?$request->priority:1,
             'status' => (isset($request->status))?1:0,
@@ -58,6 +60,10 @@ class ValueController extends Controller
         
         if ($request->file('image_ar')) {
             $this->storeAttachment('image_ar', $request, $Value);
+        }
+        
+        if ($request->file('image_rs')) {
+            $this->storeAttachment('image_rs', $request, $Value);
         }
         
         
@@ -92,8 +98,10 @@ class ValueController extends Controller
            
             'title'       => $input['title'],
             'title_ar'       => $input['title_ar'],
+            'title_rs'       => $input['title_rs'],
             'description'       => $input['description'],
             'description_ar'       => $input['description_ar'],
+            'description_rs'       => $input['description_rs'],
             'priority' => (!empty($input['priority']))?$input['priority']:1,
             'status' => (isset($input['status']))?1:0,
             'updated_at' => time(),
@@ -108,6 +116,10 @@ class ValueController extends Controller
         
         if (!empty($input['image_ar'])) {
             $this->updateAttachment('image_ar', $input['image_ar'], $data);
+        }
+        
+        if (!empty($input['image_rs'])) {
+            $this->updateAttachment('image_rs', $input['image_rs'], $data);
         }
         
         return redirect()->route('admin.value')
