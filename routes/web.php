@@ -30,6 +30,7 @@ use App\Http\Controllers\Admin\EventController;
 use App\Http\Controllers\Admin\EventarController;
 use App\Http\Controllers\Admin\WallpaperController;
 use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\PdfController;
 
 
 
@@ -129,6 +130,9 @@ Route::get('/change-language/{lang}', [HomeController::class, 'changeLanguage'])
 
 Route::get('/wallpapers', [GalleryController::class, 'index'])->name('wallpapers.index');
 Route::get('/wallpapers/{id}/download', [GalleryController::class, 'download'])->name('wallpapers.download');
+Route::get('/Zeetex/ZOHSuper', [PdfController::class, 'view'])->name('pdf.view');
+Route::get('/Armstrong', [PdfController::class, 'viewArmstrong'])->name('pdf.armstrong');
+
 
 
 
