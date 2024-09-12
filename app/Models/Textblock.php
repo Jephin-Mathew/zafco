@@ -19,10 +19,13 @@ class Textblock extends Model
         'section',
         'title',
         'title_ar',
+        'title_rs',
         'image',
         'image_ar',
+        'image_rs',
         'description',
         'description_ar',
+        'description_rs',
         
         'created_at',
         'updated_at',

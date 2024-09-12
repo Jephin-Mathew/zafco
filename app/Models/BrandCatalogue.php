@@ -21,6 +21,7 @@ class BrandCatalogue extends Model
         'title',
         'thumbnail_image',
         'title_ar',
+        'title_rs',
         'filename',
         'priority',
         'status',

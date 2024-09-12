@@ -20,10 +20,10 @@
                         <div class="caption col-12 col-md-8">
                             <h1>{{ $bannerItem->title_rs }}</h1>
                              <p>{{ $bannerItem->short_description_rs }}</p>
-                            <div class="btns">
-                                 {{-- <a href="{{ route('rs.contact') }}" class="btn btn-primary"><span>استفسر</span></a>
-                                <a href="{{ route('rs.support.catalogue') }}" class="btn btn-outline-primary"><span>احصل على الكتالوج</span></a> --}}
-                            </div>
+                            {{-- <div class="btns">
+                                 <a href="{{ route('rs.contact') }}" class="btn btn-primary"><span>استفسر</span></a>
+                                <a href="{{ route('rs.support.catalogue') }}" class="btn btn-outline-primary"><span>احصل على الكتالوج</span></a>
+                            </div> --}}
                         </div>
                     </div>
 
@@ -38,8 +38,8 @@
                             <h1>{{ $bannerItem->title_rs }}</h1>
                             <p>{{ $bannerItem->short_description_rs }}</p>
                             <div class="btns">
-                                {{-- <a href="{{ route('rs.contact') }}" class="btn btn-primary"><span>استفسر</span></a> --}}
-                                {{-- <a href="{{ route('rs.support.catalogue') }}" class="btn btn-outline-primary"><span>احصل على الكتالوج</span></a> --}}
+                                <a href="{{ route('rs.support.contact') }}" class="btn btn-primary"><span>Contact Us</span></a>
+                                <a href="{{ route('rs.support.catalogue') }}" class="btn btn-outline-primary"><span>Know More</span></a>
                             </div>
                         </div>
                     </div>
@@ -77,7 +77,7 @@
                     @foreach ($productList as $productItem)
                     <aside class="col-12 col-md-4 exp-boxes" data-image="{{url('/uploads')}}/{{ $productItem->home_background_image }}"
                         style="background-image: url({{url('/uploads')}}/{{ $productItem->home_background_image }}); background-image: unset !important; border-right: 1px solid rgba(109, 110, 113, .5);">
-                        <a href="{{ route('product.details', $productItem->slug) }}">
+                        <a href="{{ route('rs.product.details', $productItem->slug) }}">
                             <div class="exp-captions">
                                 <h1>{{ $productItem->title_rs }}</h1>
                                 <p class="font-para">{!! $productItem->short_description_rs !!}</p>
@@ -231,7 +231,7 @@
                 {!! $catalogHeadingContent->description_rs !!}
             </div>
         </div>
-         {{-- @include('rs.website.catalogue-enquiry') --}}
+         @include('rs.website.catalogue-enquiry')
     </section>
 
     @include('layouts.rs.footer')

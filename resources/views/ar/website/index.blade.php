@@ -98,7 +98,7 @@
                 @foreach ($productList as $productItem)
                 <aside class="col-12 col-md-4 exp-boxes" data-image="{{url('/uploads')}}/{{ $productItem->home_background_image }}"
                     style="background-image: url({{url('/uploads')}}/{{ $productItem->home_background_image }}); background-image: unset !important; border-right: 1px solid rgba(109, 110, 113, .5);">
-                    <a href="{{ route('product.details', $productItem->slug) }}">
+                    <a href="{{ route('ar.product.details', $productItem->slug) }}">
                         <div class="exp-captions">
                             <h1>{{ $productItem->title_ar }}</h1>
                             <p class="font-para">{!! $productItem->short_description_ar !!}</p>

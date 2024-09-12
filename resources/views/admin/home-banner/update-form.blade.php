@@ -14,6 +14,11 @@
                     <x-text-input id="title_ar" class="block mt-1 w-full" type="text" name="title_ar" autofocus value="{{ $homeBanner->title_ar }}"/>
                     <x-input-error :messages="$errors->get('title_ar')" class="mt-2" />
                 </div>
+                <div class="mt-4">
+                    <x-input-label for="title_rs" :value="__('Title (RS)')" />
+                    <x-text-input id="title_rs" class="block mt-1 w-full" type="text" name="title_rs" autofocus value="{{ $homeBanner->title_rs }}"/>
+                    <x-input-error :messages="$errors->get('title_rs')" class="mt-2" />
+                </div>
 
                 <div class="mt-4">
                     <x-input-label for="short_description" :value="__('Short Description')" />
@@ -26,6 +31,11 @@
                     <x-input-label for="short_description_ar" :value="__('Short Description Ar')" />
                     <x-text-area name="short_description_ar" id="short_description_ar" value="{!! $homeBanner->short_description_ar !!}"/>
                     <x-input-error :messages="$errors->get('short_description_ar')" class="mt-2" />
+                </div>
+                <div class="mt-4">
+                    <x-input-label for="short_description_rs" :value="__('Short Description Rs')" />
+                    <x-text-area name="short_description_rs" id="short_description_rs" value="{!! $homeBanner->short_description_rs !!}"/>
+                    <x-input-error :messages="$errors->get('short_description_rs')" class="mt-2" />
                 </div>
 
 				
@@ -46,6 +56,14 @@
                     <x-input-error :messages="$errors->get('banner_ar')" class="mt-2" />
                 @if(!empty($homeBanner->banner_ar))
                     <img src='{{url("/uploads")}}/{{ $homeBanner->banner_ar }}' width="150px" height="150px">
+               @endif
+                </div>
+				<div class="mt-4">
+                    <x-input-label for="banner_rs" :value="__('Image RS')" />
+                    <x-file-input name="banner_rs" id="banner_rs" />
+                    <x-input-error :messages="$errors->get('banner_rs')" class="mt-2" />
+                @if(!empty($homeBanner->banner_rs))
+                    <img src='{{url("/uploads")}}/{{ $homeBanner->banner_rs }}' width="150px" height="150px">
                @endif
                 </div>
                 

@@ -25,6 +25,16 @@
                             {{ $subcontent->description }}
 @endif</p>
 </section>
+<section>
+   <div class="container-fluid">
+   <h2 class="heading1" style="padding-top:50px;  text-align:center">@if(isset($content->title_rs)){{ $content->title_rs }}@else
+                            {{ $subcontent->title_rs }}
+@endif</h2>
+<h3 style="padding-top:;">@if(isset($content->loc_rs)){{ $content->loc_rs }}@endif</h3>
+        <p class="" style="">@if(isset($content->short_description_rs)){!! $content->short_description_rs !!}@else
+                            {{ $subcontent->description_rs }}
+@endif</p>
+</section>
 {{-- ---------cards--------- --}}
 
 

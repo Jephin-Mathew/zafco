@@ -172,7 +172,7 @@ Route::get('/ar/support/contact-us', [\App\Http\Controllers\Ar\SupportController
 
 Route::get('/events', [\App\Http\Controllers\EventController::class, 'index'])->name('event');
 Route::get('/eventsar', [\App\Http\Controllers\EventController::class, 'indexar'])->name('eventar');
-// Route::get('/ar/eventsar', [\App\Http\Controllers\EventController::class, 'indexar'])->name('eventar');
+
 
 // -------------------------------------------------------------------------------------------------------------------
 
@@ -184,6 +184,8 @@ Route::get('/rs/about-us/zafco-overview', [\App\Http\Controllers\Rs\AboutUsContr
 Route::get('/rs/about-us/vision-mission', [\App\Http\Controllers\Rs\AboutUsController::class, 'mission'])->name('rs.about-us.vision-mission');
 Route::get('/rs/about-us/life-at-zafco', [\App\Http\Controllers\Rs\AboutUsController::class, 'life'])->name('rs.about-us.life-at-zafco');
 Route::get('/rs/eventsrs', [\App\Http\Controllers\EventController::class, 'indexrs'])->name('eventrs');
+// Route::get('/rs/eventsrs', [\App\Http\Controllers\EventController::class, 'detailsrs'])->name('detailsrs');
+route::get('/eventrs/details/{slug}/{id}', [\App\Http\Controllers\EventController::class, 'detailsrs'])->name('eventrs.details');
 Route::get('/rs/about-us/life-at-zafco', [\App\Http\Controllers\Rs\AboutUsController::class, 'life'])->name('rs.about-us.life-at-zafco');
 Route::post('/rs/product/get-brand', [\App\Http\Controllers\Rs\ProductController::class, 'getBrandByProductId'])->name('rs.product.get-brand');
 Route::get('/rs/product/details/{slug}', [\App\Http\Controllers\Rs\ProductController::class, 'details'])->name('rs.product.details');
@@ -196,6 +198,8 @@ Route::get('/rs/support/contact-us', [\App\Http\Controllers\Rs\SupportController
 Route::get('/rs/news', [\App\Http\Controllers\rs\NewsController::class, 'index'])->name('rs.news');
 Route::get('/rs/news/details/{slug}', [\App\Http\Controllers\Rs\NewsController::class, 'details'])->name('rs.news.details');
 Route::get('/rs/job-opening/details/{slug}', [\App\Http\Controllers\Rs\JobOpeningController::class, 'details'])->name('rs.job-opening.details');
+Route::post('/rs/product/getcatalogue', [\App\Http\Controllers\Rs\ProductController::class, 'getcatalogue'])->name('rs.product.getcatalogue');
+
 
 
 

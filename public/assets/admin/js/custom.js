@@ -94,6 +94,33 @@ CKEDITOR.editorConfig = function( config ) {
 				} );
 				
 				}
+
+
+			 if( $('#description_rs').length ){							
+				CKEDITOR.replace( 'description_rs', {
+						extraAllowedContent : '*(*);*{*};h1{clear};',
+
+					allowedContent: true,
+					ignoreEmptyParagraph :  true,
+
+					//removeFormatAttributes:"",
+					// Adding drag and drop image upload.
+					extraPlugins: 'print,format,font,colorbutton,justify,uploadimage',
+					uploadUrl: '/ckeditor/upload',
+
+					// Configure your file manager integration. This example uses CKFinder 3 for PHP.
+				//	filebrowserBrowseUrl:'http://upskilpro.local/uploads',
+                 //   filebrowserUploadUrl: '/ckeditor/upload',
+
+                    filebrowserImageUploadUrl: '/admin/ckeditor/upload',
+                  //  filebrowserImageBrowseUrl:'http://upskilpro.local/uploads',
+					height: 350,
+
+					removeDialogTabs: 'image:advanced;link:advanced',
+					removeButtons: 'PasteFromWord'
+				} );
+				
+				}
 				
 				
 				 if( $('#description_one').length ){
@@ -126,6 +153,34 @@ CKEDITOR.editorConfig = function( config ) {
 				 if( $('#description_one_ar').length ){
 				
 					CKEDITOR.replace( 'description_one_ar', {
+					extraAllowedContent : '*(*);*{*};h1{clear};',
+
+					allowedContent: true,
+					ignoreEmptyParagraph :  true,
+
+					//removeFormatAttributes:"",
+					// Adding drag and drop image upload.
+					extraPlugins: 'print,format,font,colorbutton,justify,uploadimage',
+					uploadUrl: '/ckeditor/upload',
+
+					// Configure your file manager integration. This example uses CKFinder 3 for PHP.
+				//	filebrowserBrowseUrl:'http://upskilpro.local/uploads',
+                 //   filebrowserUploadUrl: '/ckeditor/upload',
+
+                    filebrowserImageUploadUrl: '/admin/ckeditor/upload',
+                  //  filebrowserImageBrowseUrl:'http://upskilpro.local/uploads',
+					height: 350,
+
+					removeDialogTabs: 'image:advanced;link:advanced',
+					removeButtons: 'PasteFromWord'
+				} );
+				
+				}
+				
+				
+				 if( $('#description_one_rs').length ){
+				
+					CKEDITOR.replace( 'description_one_rs', {
 					extraAllowedContent : '*(*);*{*};h1{clear};',
 
 					allowedContent: true,
@@ -204,6 +259,32 @@ CKEDITOR.replace( 'description_two_ar', {
 				}
 
 
+ if( $('#description_two_rs').length ){
+CKEDITOR.replace( 'description_two_rs', {
+				extraAllowedContent : '*(*);*{*};h1{clear};',
+
+					allowedContent: true,
+					ignoreEmptyParagraph :  true,
+
+					//removeFormatAttributes:"",
+					// Adding drag and drop image upload.
+					extraPlugins: 'print,format,font,colorbutton,justify,uploadimage',
+					uploadUrl: '/ckeditor/upload',
+
+					// Configure your file manager integration. This example uses CKFinder 3 for PHP.
+				//	filebrowserBrowseUrl:'http://upskilpro.local/uploads',
+                 //   filebrowserUploadUrl: '/ckeditor/upload',
+
+                    filebrowserImageUploadUrl: '/admin/ckeditor/upload',
+                  //  filebrowserImageBrowseUrl:'http://upskilpro.local/uploads',
+					height: 350,
+
+					removeDialogTabs: 'image:advanced;link:advanced',
+					removeButtons: 'PasteFromWord'
+				} );
+				}
+
+
  if( $('#description_three').length ){
 CKEDITOR.replace( 'description_three', {
 					extraAllowedContent : '*(*);*{*};h1{clear};',
@@ -233,6 +314,34 @@ CKEDITOR.replace( 'description_three', {
 
  if( $('#description_three_ar').length ){
 CKEDITOR.replace( 'description_three_ar', {
+									extraAllowedContent : '*(*);*{*};h1{clear};',
+
+					allowedContent: true,
+					ignoreEmptyParagraph :  true,
+
+					//removeFormatAttributes:"",
+					// Adding drag and drop image upload.
+					extraPlugins: 'print,format,font,colorbutton,justify,uploadimage',
+					uploadUrl: '/ckeditor/upload',
+
+					// Configure your file manager integration. This example uses CKFinder 3 for PHP.
+				//	filebrowserBrowseUrl:'http://upskilpro.local/uploads',
+                 //   filebrowserUploadUrl: '/ckeditor/upload',
+
+                    filebrowserImageUploadUrl: '/admin/ckeditor/upload',
+                  //  filebrowserImageBrowseUrl:'http://upskilpro.local/uploads',
+					height: 350,
+
+					removeDialogTabs: 'image:advanced;link:advanced',
+					removeButtons: 'PasteFromWord'
+
+				} );
+
+}
+				
+
+ if( $('#description_three_rs').length ){
+CKEDITOR.replace( 'description_three_rs', {
 									extraAllowedContent : '*(*);*{*};h1{clear};',
 
 					allowedContent: true,
@@ -313,6 +422,33 @@ CKEDITOR.replace( 'our_brand_description_ar', {
 				} );
 
 }
+
+ if( $('#our_brand_description_rs').length ){
+CKEDITOR.replace( 'our_brand_description_rs', {
+									extraAllowedContent : '*(*);*{*};h1{clear};',
+
+					allowedContent: true,
+					ignoreEmptyParagraph :  true,
+
+					//removeFormatAttributes:"",
+					// Adding drag and drop image upload.
+					extraPlugins: 'print,format,font,colorbutton,justify,uploadimage',
+					uploadUrl: '/ckeditor/upload',
+
+					// Configure your file manager integration. This example uses CKFinder 3 for PHP.
+				//	filebrowserBrowseUrl:'http://upskilpro.local/uploads',
+                 //   filebrowserUploadUrl: '/ckeditor/upload',
+
+                    filebrowserImageUploadUrl: '/admin/ckeditor/upload',
+                  //  filebrowserImageBrowseUrl:'http://upskilpro.local/uploads',
+					height: 350,
+
+					removeDialogTabs: 'image:advanced;link:advanced',
+					removeButtons: 'PasteFromWord'
+
+				} );
+
+}
 	 
 
  if( $('#partner_brand_description').length ){
@@ -345,6 +481,34 @@ CKEDITOR.replace( 'partner_brand_description', {
 
  if( $('#partner_brand_description_ar').length ){
 CKEDITOR.replace( 'partner_brand_description_ar', {
+									extraAllowedContent : '*(*);*{*};h1{clear};',
+
+					allowedContent: true,
+					ignoreEmptyParagraph :  true,
+
+					//removeFormatAttributes:"",
+					// Adding drag and drop image upload.
+					extraPlugins: 'print,format,font,colorbutton,justify,uploadimage',
+					uploadUrl: '/ckeditor/upload',
+
+					// Configure your file manager integration. This example uses CKFinder 3 for PHP.
+				//	filebrowserBrowseUrl:'http://upskilpro.local/uploads',
+                 //   filebrowserUploadUrl: '/ckeditor/upload',
+
+                    filebrowserImageUploadUrl: '/admin/ckeditor/upload',
+                  //  filebrowserImageBrowseUrl:'http://upskilpro.local/uploads',
+					height: 350,
+
+					removeDialogTabs: 'image:advanced;link:advanced',
+					removeButtons: 'PasteFromWord'
+
+				} );
+
+}
+
+
+ if( $('#partner_brand_description_rs').length ){
+CKEDITOR.replace( 'partner_brand_description_rs', {
 									extraAllowedContent : '*(*);*{*};h1{clear};',
 
 					allowedContent: true,
@@ -430,6 +594,35 @@ CKEDITOR.replace( 'banner_title_ar', {
 }
 
 
+
+ if( $('#banner_title_rs').length ){
+CKEDITOR.replace( 'banner_title_rs', {
+										extraAllowedContent : '*(*);*{*};h1{clear};',
+
+					allowedContent: true,
+					ignoreEmptyParagraph :  true,
+
+					//removeFormatAttributes:"",
+					// Adding drag and drop image upload.
+					extraPlugins: 'print,format,font,colorbutton,justify,uploadimage',
+					uploadUrl: '/ckeditor/upload',
+
+					// Configure your file manager integration. This example uses CKFinder 3 for PHP.
+				//	filebrowserBrowseUrl:'http://upskilpro.local/uploads',
+                 //   filebrowserUploadUrl: '/ckeditor/upload',
+
+                    filebrowserImageUploadUrl: '/admin/ckeditor/upload',
+                  //  filebrowserImageBrowseUrl:'http://upskilpro.local/uploads',
+					height: 350,
+
+					removeDialogTabs: 'image:advanced;link:advanced',
+					removeButtons: 'PasteFromWord'
+
+				} );
+
+}
+
+
  if( $('#short_description').length ){
 CKEDITOR.replace( 'short_description', {
 					extraAllowedContent : '*(*);*{*};h1{clear};',
@@ -458,6 +651,33 @@ CKEDITOR.replace( 'short_description', {
 
  if( $('#short_description_ar').length ){
 CKEDITOR.replace( 'short_description_ar', {
+									extraAllowedContent : '*(*);*{*};h1{clear};',
+
+					allowedContent: true,
+					ignoreEmptyParagraph :  true,
+
+					//removeFormatAttributes:"",
+					// Adding drag and drop image upload.
+					extraPlugins: 'print,format,font,colorbutton,justify,uploadimage',
+					uploadUrl: '/ckeditor/upload',
+
+					// Configure your file manager integration. This example uses CKFinder 3 for PHP.
+				//	filebrowserBrowseUrl:'http://upskilpro.local/uploads',
+                 //   filebrowserUploadUrl: '/ckeditor/upload',
+
+                    filebrowserImageUploadUrl: '/admin/ckeditor/upload',
+                  //  filebrowserImageBrowseUrl:'http://upskilpro.local/uploads',
+					height: 350,
+
+					removeDialogTabs: 'image:advanced;link:advanced',
+					removeButtons: 'PasteFromWord'
+
+				} );
+
+}
+
+ if( $('#short_description_rs').length ){
+CKEDITOR.replace( 'short_description_rs', {
 									extraAllowedContent : '*(*);*{*};h1{clear};',
 
 					allowedContent: true,
@@ -515,6 +735,34 @@ CKEDITOR.replace( 'requirement', {
 
 if( $('#requirement_ar').length ){
 CKEDITOR.replace( 'requirement_ar', {
+									extraAllowedContent : '*(*);*{*};h1{clear};',
+
+					allowedContent: true,
+					ignoreEmptyParagraph :  true,
+
+					//removeFormatAttributes:"",
+					// Adding drag and drop image upload.
+					extraPlugins: 'print,format,font,colorbutton,justify,uploadimage',
+					uploadUrl: '/ckeditor/upload',
+
+					// Configure your file manager integration. This example uses CKFinder 3 for PHP.
+				//	filebrowserBrowseUrl:'http://upskilpro.local/uploads',
+                 //   filebrowserUploadUrl: '/ckeditor/upload',
+
+                    filebrowserImageUploadUrl: '/admin/ckeditor/upload',
+                  //  filebrowserImageBrowseUrl:'http://upskilpro.local/uploads',
+					height: 350,
+
+					removeDialogTabs: 'image:advanced;link:advanced',
+					removeButtons: 'PasteFromWord'
+
+				} );
+
+}
+
+
+if( $('#requirement_rs').length ){
+CKEDITOR.replace( 'requirement_rs', {
 									extraAllowedContent : '*(*);*{*};h1{clear};',
 
 					allowedContent: true,
@@ -600,6 +848,35 @@ CKEDITOR.replace( 'benefits_ar', {
 
 
 
+if( $('#benefits_rs').length ){
+CKEDITOR.replace( 'benefits_rs', {
+									extraAllowedContent : '*(*);*{*};h1{clear};',
+
+					allowedContent: true,
+					ignoreEmptyParagraph :  true,
+
+					//removeFormatAttributes:"",
+					// Adding drag and drop image upload.
+					extraPlugins: 'print,format,font,colorbutton,justify,uploadimage',
+					uploadUrl: '/ckeditor/upload',
+
+					// Configure your file manager integration. This example uses CKFinder 3 for PHP.
+				//	filebrowserBrowseUrl:'http://upskilpro.local/uploads',
+                 //   filebrowserUploadUrl: '/ckeditor/upload',
+
+                    filebrowserImageUploadUrl: '/admin/ckeditor/upload',
+                  //  filebrowserImageBrowseUrl:'http://upskilpro.local/uploads',
+					height: 350,
+
+					removeDialogTabs: 'image:advanced;link:advanced',
+					removeButtons: 'PasteFromWord'
+
+				} );
+
+}
+
+
+
 if( $('#about_team').length ){
 CKEDITOR.replace( 'about_team', {
 									extraAllowedContent : '*(*);*{*};h1{clear};',
@@ -630,6 +907,34 @@ CKEDITOR.replace( 'about_team', {
 
 if( $('#about_team_ar').length ){
 CKEDITOR.replace( 'about_team_ar', {
+									extraAllowedContent : '*(*);*{*};h1{clear};',
+
+					allowedContent: true,
+					ignoreEmptyParagraph :  true,
+
+					//removeFormatAttributes:"",
+					// Adding drag and drop image upload.
+					extraPlugins: 'print,format,font,colorbutton,justify,uploadimage',
+					uploadUrl: '/ckeditor/upload',
+
+					// Configure your file manager integration. This example uses CKFinder 3 for PHP.
+				//	filebrowserBrowseUrl:'http://upskilpro.local/uploads',
+                 //   filebrowserUploadUrl: '/ckeditor/upload',
+
+                    filebrowserImageUploadUrl: '/admin/ckeditor/upload',
+                  //  filebrowserImageBrowseUrl:'http://upskilpro.local/uploads',
+					height: 350,
+
+					removeDialogTabs: 'image:advanced;link:advanced',
+					removeButtons: 'PasteFromWord'
+
+				} );
+
+}
+
+
+if( $('#about_team_rs').length ){
+CKEDITOR.replace( 'about_team_rs', {
 									extraAllowedContent : '*(*);*{*};h1{clear};',
 
 					allowedContent: true,
@@ -688,6 +993,34 @@ CKEDITOR.replace( 'sub_title', {
 
 if( $('#sub_title_ar').length ){
 CKEDITOR.replace( 'sub_title_ar', {
+									extraAllowedContent : '*(*);*{*};h1{clear};',
+
+					allowedContent: true,
+					ignoreEmptyParagraph :  true,
+
+					//removeFormatAttributes:"",
+					// Adding drag and drop image upload.
+					extraPlugins: 'print,format,font,colorbutton,justify,uploadimage',
+					uploadUrl: '/ckeditor/upload',
+
+					// Configure your file manager integration. This example uses CKFinder 3 for PHP.
+				//	filebrowserBrowseUrl:'http://upskilpro.local/uploads',
+                 //   filebrowserUploadUrl: '/ckeditor/upload',
+
+                    filebrowserImageUploadUrl: '/admin/ckeditor/upload',
+                  //  filebrowserImageBrowseUrl:'http://upskilpro.local/uploads',
+					height: 350,
+
+					removeDialogTabs: 'image:advanced;link:advanced',
+					removeButtons: 'PasteFromWord'
+
+				} );
+
+}
+
+
+if( $('#sub_title_rs').length ){
+CKEDITOR.replace( 'sub_title_rs', {
 									extraAllowedContent : '*(*);*{*};h1{clear};',
 
 					allowedContent: true,

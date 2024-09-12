@@ -201,6 +201,8 @@ class EventController extends Controller
             , 'list' => $list
         ]);
     }
+
+    
     public function detailsrs($slug,$id,Request $request): View
     {
          
