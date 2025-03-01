@@ -27,6 +27,8 @@ class HomeBanner extends Model
         'banner_rs',
         'priority',
         'status',
+        'is_video',
+        'video_url',
         'created_at',
         'updated_at',
         'created_by',

@@ -85,6 +85,23 @@
         </li>
 
 
+         <li class="nav-group"><a class="nav-link nav-group-toggle" href="#">
+            <svg class="nav-icon">
+              <use xlink:href="/assets/admin/vendors/@coreui/icons/svg/free.svg#cil-puzzle"></use>
+            </svg> Testimonial </a>
+          <ul class="nav-group-items">
+             
+             <li class="nav-item">
+            	<a class="nav-link {{ request()->routeIs('admin.testimonial')?'active':'' }}" href="{{ route('admin.testimonial') }}">
+            		<span class="nav-icon"></span> 
+            	  Testimonial
+            	</a>
+            	
+            </li>
+          </ul>
+        </li>
+
+
         <li class="nav-group"><a class="nav-link nav-group-toggle" href="#">
             <svg class="nav-icon">
               <use xlink:href="/assets/admin/vendors/@coreui/icons/svg/free.svg#cil-puzzle"></use>

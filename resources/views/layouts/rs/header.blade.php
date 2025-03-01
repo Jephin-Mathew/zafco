@@ -3,7 +3,7 @@
     <div class="container-fluid new ">
         <div class="row align-items-center position-relative">
             <aside class="col-7 col-md-3 col-lg-3 logo">
-                <a href="/">
+                <a href="/rs">
                 <img src="/images/logo1.png" class="grey-logo">
                 <img src="/images/whitelogo.png" class="white-logo">
                 </a>
@@ -99,14 +99,15 @@
                                     </button>
                                     <ul class="dropdown-menu">
                                 
-                                    <li><a class="dropdown-item active" href="{{ route('change-language', 'ar') }}"><span>    
-                                                                              
-                                        
-                                    Arabic</span></a></li>
+                                    
                                     <li><a class="dropdown-item active" href="{{ route('change-language', 'rs') }}"><span>    
                                                                               
                                         
                                     Russian</span></a></li>
+                                    <li><a class="dropdown-item " href="{{ route('change-language', 'ar') }}"><span>    
+                                                                              
+                                        
+                                        Arabic</span></a></li>
                                         <li><a class="dropdown-item" href="{{ route('change-language', 'en') }}"><span>English</span></a></li>
                                     </ul>
                                 </div>

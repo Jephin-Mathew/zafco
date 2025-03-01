@@ -48,11 +48,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-PDVZX8C');</script>
 <!-- End Google Tag Manager -->
-    
+
 </head>
 
 <body>
- 
+  {{-- @include('website.world-map-popup') --}}
+
  <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PDVZX8C"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>

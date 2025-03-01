@@ -13,6 +13,7 @@ use App\Models\Textblock;
 use App\Models\Brand;
 use App\Models\Product;
 use App\Models\Blog;
+use App\Models\Testimonial;
 
 class HomeController extends Controller
 {
@@ -63,16 +64,19 @@ class HomeController extends Controller
         ->orderBy('priority')
         ->get();
         
+        $testimonial = Testimonial::where('status', '=', 1)->get();
+
         return view('website.index', [
-            'bannerList' => $bannerList
-            , 'brandHeadingContent' => $brandHeadingContent
-            , 'productList' => $productList
-            , 'brandList' => $brandList
-            , 'productHeadingContent' => $productHeadingContent
-            , 'blogList' => $blogList
-            , 'blogHeadingContent' => $blogHeadingContent
-            , 'contactHeadingContent' => $contactHeadingContent
-            , 'catalogHeadingContent' => $catalogHeadingContent
+            'bannerList' => $bannerList,
+            'brandHeadingContent' => $brandHeadingContent,
+            'productList' => $productList,
+            'brandList' => $brandList,
+            'productHeadingContent' => $productHeadingContent,
+            'blogList' => $blogList,
+            'blogHeadingContent' => $blogHeadingContent,
+            'contactHeadingContent' => $contactHeadingContent,
+            'catalogHeadingContent' => $catalogHeadingContent,
+            'testimonial' => $testimonial,
         ]);
     }
 }

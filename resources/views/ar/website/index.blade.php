@@ -193,6 +193,402 @@
         </div>
     </section>
 
+
+      {{-- Testimonials Section --}}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        new Swiper('.swiper', {
+            loop: true,
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            slidesPerView: 1,
+            spaceBetween: 20,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+        });
+    });
+</script>
+<section class="testimonial">
+    <div class="container">
+        <h3 class="subtitle text-center wow fadeInDown ">What Our Clients Say</h3>
+        <div class="swiper">
+            <div class="swiper-wrapper">
+                @if ($testimonial->count() > 0)
+                    @foreach ($testimonial as $testimonialItem)
+                        <div class="swiper-slide">
+                            <!-- Testimonial Card -->
+                            <div class="testimonial-card">
+                                <!-- Image Positioned Inside Parallelogram -->
+                                <div class="testimonial-image-wrapper">
+                                    <img src="{{ url('/uploads') }}/{{ $testimonialItem->image_ar }}" alt="{{ $testimonialItem->name_ar }}" class="testimonial-image">
+                                </div>
+                                <!-- Parallelogram Content -->
+                                <div class="parallelogram-content">
+                                    @if($testimonialItem->logo)
+                                        <div class="testimonial-logo">
+                                            <img src="{{ url('/uploads') }}/{{ $testimonialItem->logo_ar}}" alt="{{ $testimonialItem->name_ar }} logo" class="testimonial-logo-img">
+                                        </div>
+                                    @endif
+                                    <p class="testimonial-text">{{ $testimonialItem->short_description_ar }}</p>
+                                    <h5 class="testimonial-name">{{ $testimonialItem->name_ar }}</h5>
+                                    <small class="testimonial-position">{{ $testimonialItem->position_ar }}</small>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                @else
+                    <p class="text-center">No testimonials found for this category.</p>
+                @endif
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </div>
+</section>
+
+
+
+ 
+<style>
+.testimonial .subtitle {
+    margin-bottom: -180px !important;
+}
+.testimonial .swiper-pagination {
+    margin-top: -180px !important;
+    position: relative; /* This can help with precise positioning */
+}
+.swiper-button-next,
+.swiper-button-prev {
+    width: 30px; 
+    height: 30px; 
+    background-color: #0FA1DA;
+    border-radius: 50%; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2); 
+    margin-top: 80px !important
+}
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+    font-size: 16px; 
+    color: #fff;
+}
+
+.swiper {
+    width: 100%;
+    height: auto;
+    padding: 20px 0;
+
+}
+
+
+.swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Testimonial Card */
+.testimonial-card {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 800px;
+    background: #F0F5F8;
+    position: relative;
+    transform: skewX(-10deg);
+    margin: 0 auto;
+    padding: 20px 40px;
+    
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Image Wrapper */
+.testimonial-image-wrapper {
+    flex: 0 0 120px; /* Fixed width for the image wrapper */
+    height: 120px; /* Fixed height for the image */
+    transform: skewX(10deg); /* Counter skew to keep the image straight */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: -40px; /* Slight overlap */
+    z-index: 1;
+    
+}
+
+.testimonial-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    margin-left: 200px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Parallelogram Content */
+.parallelogram-content {
+    flex: 1;
+    transform: skewX(10deg); /* Counter skew for the content */
+    text-align: left;
+    padding-left: 40px;
+    z-index: 0; 
+}
+
+.testimonial-logo {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.testimonial-logo-img {
+    max-width: 150px;
+    object-fit: contain;
+}
+
+.testimonial-text {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #6D6D6D;
+}
+
+.testimonial-name {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #0FA1DA;
+}
+
+.testimonial-position {
+    font-size: 14px;
+    color: #666;
+}
+
+/* Responsive styles for tablets (max-width: 992px) */
+@media (max-width: 992px) {
+    .testimonial {
+        position: relative;
+        padding-top: 20px; /* Add space for the heading */
+    }
+    
+    .testimonial .subtitle {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 10;
+        margin-bottom: 0 !important;
+        padding: 10px;
+        background-color: transparent;
+    }
+    .testimonial .swiper-pagination {
+        position: relative !important;
+        margin-top: 10px !important;
+        z-index: 11;
+    }
+    .testimonial-card {
+        max-width: 600px;
+        padding: 15px 30px; /* Reduce padding for tablets */
+    }
+
+    .testimonial-image-wrapper {
+        flex: 0 0 100px; /* Reduce image size */
+        height: 100px;
+    }
+
+    .testimonial-image {
+        margin-left: -150px;
+    }
+
+    .parallelogram-content {
+        padding-left: 20px; /* Reduce content padding */
+    }
+
+    .testimonial-text {
+        font-size: 14px; /* Smaller font size for text */
+    }
+
+    .testimonial-name {
+        font-size: 18px; /* Adjust heading font size */
+    }
+
+    .testimonial-position {
+        font-size: 12px;
+    }
+
+    .swiper {
+        padding: 10px 0; /* Reduce padding for swiper */
+    }
+
+    .swiper-pagination {
+        margin-top: -150px !important; /* Adjust gap */
+    }
+
+    .swiper-button-next,
+    .swiper-button-prev {
+        width: 25px; /* Reduce button size */
+        height: 25px;
+        margin-top: 50px !important; /* Adjust vertical positioning */
+    }
+
+    .swiper-button-next::after,
+    .swiper-button-prev::after {
+        font-size: 14px; /* Adjust arrow icon size */
+    }
+}
+
+/* Responsive styles for mobile (max-width: 768px) */
+@media (max-width: 768px) {
+    
+    .testimonial {
+        padding-top: 10px;
+    }
+    .testimonial .subtitle {
+        font-size: 18px;
+        text-align: center;
+    }
+    .swiper-pagination {
+        margin-top: 20px !important;
+        position: relative !important;
+        z-index: 11;
+    }
+    .testimonial-card {
+        flex-direction: column; /* Stack content vertically */
+        max-width: 500px;
+        padding: 10px 20px;
+        transform: none; /* Remove skew for simplicity */
+    }
+
+    .testimonial-image-wrapper {
+        flex: 0 0 120px; /* Larger image size */
+        height: 120px;
+        margin-bottom: 15px; /* Add spacing between image and content */
+        transform: none; /* Remove skew */
+    }
+
+    .testimonial-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Maintain aspect ratio */
+        margin-left: 0px; /* Center the image */
+        margin-right: 50px;
+        box-shadow: none; /* Optional: Remove shadow for cleaner look */
+    }
+
+    .testimonial-logo {
+        margin-top: 15px; /* Add space above the logo */
+        display: flex;
+        justify-content: center; /* Center the logo */
+        align-items: center;
+    }
+
+    .testimonial-logo-img {
+        max-width: 100px; /* Resize the logo for mobile */
+        height: auto; /* Maintain logo aspect ratio */
+    }
+
+    .parallelogram-content {
+        padding-left: 0;
+        text-align: center; /* Center-align the text */
+        transform: none;
+    }
+
+    .testimonial-text {
+        font-size: 14px; /* Adjust font size */
+        margin-bottom: 8px;
+    }
+
+    .testimonial-name {
+        font-size: 16px;
+    }
+
+    .testimonial-position {
+        font-size: 12px;
+    }
+
+    .swiper {
+        padding: 5px 0; /* Reduce swiper padding */
+    }
+
+    .swiper-pagination {
+        margin-top: -100px !important; /* Adjust pagination spacing */
+    }
+
+    .swiper-button-next,
+    .swiper-button-prev {
+        width: 18px; /* Smaller buttons */
+        height: 18px;
+    }
+
+    .swiper-button-next::after,
+    .swiper-button-prev::after {
+        font-size: 10px; /* Smaller arrow icons */
+    }
+}
+
+/* Responsive styles for small mobile (max-width: 576px) */
+@media (max-width: 576px) {
+    .testimonial {
+        padding-top: 30px;
+    }
+
+    .testimonial .subtitle {
+        font-size: 16px;
+    }
+    .testimonial-card {
+        max-width: 100%; /* Full width */
+        padding: 10px;
+    }
+
+    .testimonial-image-wrapper {
+        flex: 0 0 140px; /* Even larger image size for small screens */
+        height: 140px;
+        margin-bottom: 20px;
+    }
+
+    .testimonial-logo {
+        margin-top: 10px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .testimonial-logo-img {
+        max-width: 120px; /* Slightly larger logo */
+        height: auto;
+    }
+
+    .parallelogram-content {
+        text-align: center; /* Ensure everything is center-aligned */
+        padding: 0;
+    }
+
+    .testimonial-text {
+        font-size: 13px;
+    }
+
+    .testimonial-name {
+        font-size: 15px;
+    }
+
+    .testimonial-position {
+        font-size: 11px;
+    }
+}
+
+</style>
+
     <section class="stay-tuned">
         <div class="container-fluid">
             <div class="row">

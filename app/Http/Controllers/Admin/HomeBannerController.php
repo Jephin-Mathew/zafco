@@ -62,6 +62,29 @@ class HomeBannerController extends Controller
         if ($request->file('banner_rs')) {
             $this->storeAttachment('banner_rs', $request, $banner);
         }
+
+        if ($request->hasFile('video')) {
+            $request->validate([
+                'video' => 'nullable|mimes:mp4,avi,mkv|max:102400', // Allow specific video formats
+            ]);
+        
+            // Get the original name of the uploaded video
+            $originalName = $request->file('video')->getClientOriginalName();
+            $filename = time() . '_' . $originalName; // Make the filename unique
+            $path = "videos/$filename";
+        
+            // Save the video in the public/videos folder
+            $request->file('video')->move(public_path('videos'), $filename);
+        
+            // Save the relative path to the database
+            $banner->update([
+                'is_video'  => 1,
+                'video_url' => $path,
+            ]);
+        }
+        
+        
+        
         
         return redirect(route('admin.home-banner'));
     }
@@ -93,9 +116,10 @@ class HomeBannerController extends Controller
     {
         
         $request->validate([
-            'title' => 'required',
-            'title_ar' => 'required',
-            'title_rs' => 'required',
+            'title' => 'nullable',
+            'title_ar' => 'nullable',
+            'title_rs' => 'nullable',
+            'video' => 'nullable|mimes:mp4,avi,mkv|max:102400',
         ]);
         
         $input = $request->all();
@@ -125,6 +149,25 @@ class HomeBannerController extends Controller
         if (!empty($input['banner_rs'])) {
             $this->updateAttachment('banner_rs', $input['banner_rs'], $homeBanner);
         }
+
+    // Handle video update if present
+    if ($request->hasFile('video')) {
+        $filename = time() . '_' . $request->file('video')->getClientOriginalName();
+        $path = "videos/$filename";
+        $request->file('video')->move(public_path('videos'), $filename);
+
+        $homeBanner->update([
+            'is_video' => 1,        // Mark as video
+            'video_url' => $path,   // Save video path
+        ]);
+    } else {
+        // If no video is uploaded, set the values to null or 0
+        $homeBanner->update([
+            'is_video' => 0,
+            'video_url' => null,
+        ]);
+    }
+        
         
         return redirect()->route('admin.home-banner')
         ->with('success','Home Banner updated successfully');

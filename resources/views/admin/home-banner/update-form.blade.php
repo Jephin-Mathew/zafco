@@ -38,6 +38,20 @@
                     <x-input-error :messages="$errors->get('short_description_rs')" class="mt-2" />
                 </div>
 
+                        <!-- Video Field -->
+        <div class="mt-4">
+            <x-input-label for="video" :value="__('Video')" />
+            <x-file-input name="video" id="video" accept="video/*" />
+            <x-input-error :messages="$errors->get('video')" class="mt-2" />
+            
+            @if(!empty($homeBanner->video_url))
+                <video width="150" height="150" controls>
+                    <source src="{{ url('/' . $homeBanner->video_url) }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            @endif
+        </div>
+
 				
                 <div class="mt-4">
                 	

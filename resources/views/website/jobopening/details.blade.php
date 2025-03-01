@@ -60,7 +60,15 @@
         <h4 class="subtitle text-black">Are you interested?</h4>
     </div>
 </div>
-<div class="form-job">
+<h5 >
+    Forward your resume to - 
+    <a href="mailto:shally.lydia@zafco.com" >
+        shally.lydia@zafco.com
+    </a>
+</h5>
+
+
+{{-- <div class="form-job">
 @if (session('success'))
     <div class="col-sm-12">
         <div class="alert  alert-success alert-dismissible fade show" role="alert">
@@ -136,7 +144,7 @@
                 
             </div>
             
-        </div>
+        </div> --}}
 
 
         

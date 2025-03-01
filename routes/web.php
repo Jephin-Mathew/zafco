@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\BrandFaqController;
 use App\Http\Controllers\Admin\BrandCatalogueController;
 use App\Http\Controllers\Admin\BlogController;
+use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\MilestoneController;
@@ -132,6 +133,10 @@ Route::get('/wallpapers', [GalleryController::class, 'index'])->name('wallpapers
 Route::get('/wallpapers/{id}/download', [GalleryController::class, 'download'])->name('wallpapers.download');
 Route::get('/Zeetex/ZOHSuper', [PdfController::class, 'view'])->name('pdf.view');
 Route::get('/Armstrong', [PdfController::class, 'viewArmstrong'])->name('pdf.armstrong');
+
+Route::get('/Webshop_tutorial', function () {
+    return view('website.youtube_video', ['productList' => []]);
+});
 
 
 
@@ -283,6 +288,16 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/blog/edit/{id}', [BlogController::class, 'edit'])->name('admin.blog.edit');
     Route::post('/admin/blog/update/{id}', [BlogController::class, 'update'])->name('admin.blog.update');
     Route::get('/admin/blog/destroy/{id}', [BlogController::class, 'destroy'])->name('admin.blog.destroy');
+
+
+
+    Route::get('/admin/testimonial', [TestimonialController::class, 'index'])->name('admin.testimonial');
+    Route::get('/admin/testimonial/create', [TestimonialController::class, 'create'])->name('admin.testimonial.create');
+    Route::post('/admin/testimonial/store', [TestimonialController::class, 'store'])->name('admin.testimonial.store');
+    Route::post('/admin/testimonial/show', [TestimonialController::class, 'store'])->name('admin.testimonial.show');
+    Route::get('/admin/testimonial/edit/{id}', [TestimonialController::class, 'edit'])->name('admin.testimonial.edit');
+    Route::post('/admin/testimonial/update/{id}', [TestimonialController::class, 'update'])->name('admin.testimonial.update');
+    Route::get('/admin/testimonial/destroy/{id}', [TestimonialController::class, 'destroy'])->name('admin.testimonial.destroy');
 
 
     Route::get('/admin/event', [EventController::class, 'index'])->name('admin.event');

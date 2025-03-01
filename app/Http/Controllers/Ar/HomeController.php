@@ -13,6 +13,7 @@ use App\Models\Textblock;
 use App\Models\Brand;
 use App\Models\Product;
 use App\Models\Blog;
+use App\Models\Testimonial;
 
 class HomeController extends Controller
 {
@@ -48,7 +49,8 @@ class HomeController extends Controller
         ->orderBy('priority')
         ->get();
      
-        
+        $testimonial = Testimonial::where('status', '=', 1)->get();
+
         return view('ar.website.index', [
             'bannerList' => $bannerList
             , 'brandHeadingContent' => $brandHeadingContent
@@ -59,6 +61,7 @@ class HomeController extends Controller
             , 'blogHeadingContent' => $blogHeadingContent
             , 'contactHeadingContent' => $contactHeadingContent
             , 'catalogHeadingContent' => $catalogHeadingContent
+            , 'testimonial' => $testimonial
         ]);
     }
 }

@@ -40,6 +40,14 @@
                     <x-input-error :messages="$errors->get('short_description_rs')" class="mt-2" />
                 </div>
 
+                <div class="mt-4">
+                    <x-input-label for="video" :value="__('Video (optional)')" />
+                    <x-file-input name="video" id="video" accept="video/*" />
+                    <x-input-error :messages="$errors->get('video')" class="mt-2" />
+                </div>
+                
+                
+
 
                 <div class="mt-4">
                     <x-input-label for="banner" :value="__('Image')" />

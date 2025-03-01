@@ -22,8 +22,9 @@ class UpdateHomeBannerRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title' => ['required', 'string', 'max:255'],
+            'title' => ['nullable', 'string', 'max:255'],
            // 'banner' => ['required', 'image'],
+           'video' => ['nullable', 'mimes:mp4,avi,mkv', 'max:102400'],
             
         ];
     }

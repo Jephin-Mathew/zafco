@@ -24,6 +24,8 @@
                         <li><a href="{{ route('about-us.overview') }}">About Us</a></li>
                         <li><a href="{{ route('blog') }}">Blogs</a></li>
                         <li><a href="{{ route('support.contact') }}">Contact Us</a></li>
+                        <li><a href="https://www.myzdegree.com">Shop at Zdegree</a></li>
+                        
                     </ul>
                 </aside>
                 <aside class="col-12 col-sm-3 col-lg-3 ft-box">
