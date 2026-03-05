@@ -262,5 +262,183 @@ class ProductController extends Controller
         Storage::disk('public')->put($path, $contents);
         $homeBanner->update([$attribute => $path]);
     }
+
+
+// class ProductController extends Controller
+// {
+//     /**
+//      * Display a listing of the resource.
+//      */
+//     public function index()
+//     {
+//         $list = Product::where('status', '!=', 2)->get();
+//         return view('admin.product.index', ['list' => $list]);
+//     }
+
+//     /**
+//      * Show the form for creating a new resource.
+//      */
+//     public function create()
+//     {
+//         $brands = Brand::where('status', '!=', 2)->get();
+//         $brandList = [];
+//         foreach ($brands as $brandItem) {
+//             $brandList[$brandItem['id']] = $brandItem['title'];
+//         }
+//         return view('admin.product.create', ['brandList' => $brandList]);
+//     }
+
+//     /**
+//      * Store a newly created resource in storage.
+//      */
+//     public function store(StoreProductRequest $request)
+//     {
+//         $product = Product::create([
+//             'title'       => $request->title,
+//             'slug'        => $request->slug,
+//             'title_ar'    => $request->title_ar,
+//             'title_rs'    => $request->title_rs,
+//             'short_description' => $request->short_description,
+//             'short_description_ar' => $request->short_description_ar,
+//             'short_description_rs' => $request->short_description_rs,
+//             'description' => $request->description,
+//             'description_ar' => $request->description_ar,
+//             'description_rs' => $request->description_rs,
+//             'banner_title' => $request->banner_title,
+//             'banner_title_ar' => $request->banner_title_ar,
+//             'banner_title_rs' => $request->banner_title_rs,
+//             'our_brand_description' => $request->our_brand_description,
+//             'our_brand_description_ar' => $request->our_brand_description_ar,
+//             'our_brand_description_rs' => $request->our_brand_description_rs,
+//             'partner_brand_description' => $request->partner_brand_description,
+//             'partner_brand_description_ar' => $request->partner_brand_description_ar,
+//             'partner_brand_description_rs' => $request->partner_brand_description_rs,
+//             'priority' => (!empty($request->priority)) ? $request->priority : 1,
+//             'status' => (isset($request->status)) ? 1 : 0,
+//             'created_at' => now(),
+//             'updated_at' => now(),
+//         ]);
     
+//         // Handle attachments
+//         $this->handleAttachments($request, $product);
+    
+//         // Sync sub-products correctly
+//         if (!empty($request->sub_products)) {
+//             $product->subProducts()->sync($request->sub_products);
+//         }
+    
+//         return redirect(route('admin.product'))->with('success', 'Product created successfully!');
+//     }
+    
+//     /**
+//      * Show the form for editing the specified resource.
+//      */
+//     public function edit($id)
+//     {
+//         $brands = Brand::where('status', '!=', 2)->get();
+//         $brandList = [];
+//         foreach ($brands as $brandItem) {
+//             $brandList[$brandItem['id']] = $brandItem['title'];
+//         }
+
+//         $data = Product::find($id);
+
+//         // Decode sub-products JSON to an array
+//         $subProducts = json_decode($data->sub_products, true);
+
+//         return view('admin.product.edit', [
+//             'data' => $data,
+//             'brandList' => $brandList,
+//             'subProducts' => $subProducts,
+//         ]);
+//     }
+
+//     /**
+//      * Update the specified resource in storage.
+//      */
+//     public function update($id, UpdateProductRequest $request)
+//     {
+//         $product = Product::find($id);
+    
+//         $product->update([
+//             'title'       => $request->title,
+//             'slug'        => $request->slug,
+//             'title_ar'    => $request->title_ar,
+//             'title_rs'    => $request->title_rs,
+//             'short_description' => $request->short_description,
+//             'short_description_ar' => $request->short_description_ar,
+//             'short_description_rs' => $request->short_description_rs,
+//             'description' => $request->description,
+//             'description_ar' => $request->description_ar,
+//             'description_rs' => $request->description_rs,
+//             'banner_title' => $request->banner_title,
+//             'banner_title_ar' => $request->banner_title_ar,
+//             'banner_title_rs' => $request->banner_title_rs,
+//             'our_brand_description' => $request->our_brand_description,
+//             'our_brand_description_ar' => $request->our_brand_description_ar,
+//             'our_brand_description_rs' => $request->our_brand_description_rs,
+//             'partner_brand_description' => $request->partner_brand_description,
+//             'partner_brand_description_ar' => $request->partner_brand_description_ar,
+//             'partner_brand_description_rs' => $request->partner_brand_description_rs,
+//             'priority' => $request->priority,
+//             'status' => (isset($request->status)) ? 1 : 0,
+//             'updated_at' => now(),
+//         ]);
+    
+//         // Handle attachments
+//         $this->handleAttachments($request, $product);
+    
+//         // Sync sub-products correctly
+//         if (!empty($request->sub_products)) {
+//             $product->subProducts()->sync($request->sub_products);
+//         } else {
+//             $product->subProducts()->detach(); // Remove any previous sub-products
+//         }
+    
+//         return redirect()->route('admin.product')->with('success', 'Product updated successfully!');
+//     }
+    
+
+//     /**
+//      * Remove the specified resource from storage.
+//      */
+//     public function destroy($id)
+//     {
+//         $product = Product::find($id);
+//         $product->update(['status' => 2]);
+//         return redirect()->route('admin.product')
+//             ->with('success', 'Product deleted successfully!');
+//     }
+
+//     /**
+//      * Handle file attachments for store and update.
+//      */
+//     protected function handleAttachments($request, $product)
+//     {
+//         $fields = [
+//             'image', 'image_ar', 'image_rs',
+//             'background_image', 'background_image_ar', 'background_image_rs',
+//             'banner', 'banner_ar', 'banner_rs',
+//             'home_background_image', 'home_background_image_ar', 'home_background_image_rs'
+//         ];
+
+//         foreach ($fields as $field) {
+//             if ($request->file($field)) {
+//                 $this->storeAttachment($field, $request, $product);
+//             }
+//         }
+//     }
+
+//     /**
+//      * Store the file attachment.
+//      */
+//     protected function storeAttachment($attribute, $request, $product)
+//     {
+//         $ext = $request->file($attribute)->extension();
+//         $contents = file_get_contents($request->file($attribute));
+//         $filename = Str::random(25);
+//         $path = "product/$filename.$ext";
+//         Storage::disk('public')->put($path, $contents);
+//         $product->update([$attribute => $path]);
+//     }
 }

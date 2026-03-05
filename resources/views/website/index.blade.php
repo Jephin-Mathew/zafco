@@ -26,7 +26,7 @@
 <x-website-layout>
   @include('layouts.header')
 
-             <section class="banner">
+             {{-- <section class="banner">
         <div class="flexslider">
             <ul class="slides">
             	@foreach ($bannerList as $bannerItem)
@@ -90,8 +90,80 @@
             	@endforeach
             </ul>
         </div>
+    </section> --}}
+    
+    {{-- Dynamic buttons --}}
+    <section class="banner">
+        <div class="flexslider">
+            <ul class="slides">
+                @foreach ($bannerList as $bannerItem)
+                    @php
+                        // Get active buttons for this banner using fully qualified namespace
+                        $buttonData = \App\Models\BannerButton::where('banner_id', $bannerItem->id)
+                                                            ->where('status', 1)
+                                                            ->first();
+                    @endphp
+    
+                    @if ($bannerItem->is_video == 1)
+                        <li>
+                            <video autoplay muted loop playsinline id="myVideo">
+                                <source src="{{ $bannerItem->video_url }}" type="video/mp4">
+                            </video>
+                            <div class="container-fluid position-absolute">
+                                <div class="caption col-12 col-md-8">
+                                    <h1>{{ $bannerItem->title }}</h1>
+                                    <p>{{ $bannerItem->short_description }}</p>
+                                    <div class="btns">
+                                        @if($buttonData)
+                                            {{-- Button 1 --}}
+                                            @if(!empty($buttonData->title) && !empty($buttonData->link))
+                                                <a href="{{ $buttonData->link }}" class="btn btn-primary">
+                                                    <span>{{ $buttonData->title }}</span>
+                                                </a>
+                                            @endif
+    
+                                            {{-- Button 2 --}}
+                                            @if(!empty($buttonData->title_2) && !empty($buttonData->link_2))
+                                                <a href="{{ $buttonData->link_2 }}" class="btn btn-outline-primary">
+                                                    <span>{{ $buttonData->title_2 }}</span>
+                                                </a>
+                                            @endif
+                                        @endif
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    @else
+                        <li style="background-image: url({{ url('/uploads') }}/{{ $bannerItem->banner }});">
+                            <div class="container-fluid">
+                                <div class="caption col-12 col-md-8">
+                                    <h1>{{ $bannerItem->title }}</h1>
+                                    <p>{{ $bannerItem->short_description }}</p>
+                                    <div class="btns">
+                                        @if($buttonData)
+                                            {{-- Button 1 --}}
+                                            @if(!empty($buttonData->title) && !empty($buttonData->link))
+                                                <a href="{{ $buttonData->link }}" class="btn btn-primary">
+                                                    <span>{{ $buttonData->title }}</span>
+                                                </a>
+                                            @endif
+    
+                                            {{-- Button 2 --}}
+                                            @if(!empty($buttonData->title_2) && !empty($buttonData->link_2))
+                                                <a href="{{ $buttonData->link_2 }}" class="btn btn-outline-primary">
+                                                    <span>{{ $buttonData->title_2 }}</span>
+                                                </a>
+                                            @endif
+                                        @endif
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    @endif
+                @endforeach
+            </ul>
+        </div>
     </section>
-
 
     {{-- <section class="banner">
         <div class="flexslider">
@@ -229,6 +301,17 @@
                         </a>
                     </aside>
                     @endforeach
+
+                    {{-- @foreach($brandList as $brandItem)
+    @if($brandItem->id != 24) <!-- Skip if ID is 24 -->
+        <aside class="brand-img">
+            <a href="{{ route('brand.details', $brandItem->slug) }}">
+                <figure><img src="{{ url('/uploads') }}/{{ $brandItem->image }}"></figure>
+            </a>
+        </aside>
+    @endif
+@endforeach --}}
+
                     
                 </div>
                 </section>

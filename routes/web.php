@@ -32,6 +32,9 @@ use App\Http\Controllers\Admin\EventarController;
 use App\Http\Controllers\Admin\WallpaperController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\PdfController;
+use App\Http\Controllers\Admin\BannerButtonController;
+use App\Http\Controllers\Admin\ProductSubProductController;
+
 
 
 
@@ -77,6 +80,26 @@ Route::get('/test', function() {
 });
 
 Route::post('/product/get-brand', [\App\Http\Controllers\ProductController::class, 'getBrandByProductId'])->name('product.get-brand');
+Route::post('/get-brand', [ProductController::class, 'getBrandByProductId'])->name('product.get-brand');
+// Route::post('/getcatalogue', [ProductController::class, 'getcatalogue'])->name('product.getcatalogue');
+
+
+// Route::get('/get-sub-products', [ProductController::class, 'getSubProductsByProductId']);
+// Route::get('/get-brands', [ProductController::class, 'getBrandByProductId']);
+// Route::post('/download-catalogue', [ProductController::class, 'getcatalogue'])->name('product.getcatalogue');
+
+// Add these GET routes
+// Route::get('/get-sub-products', [ProductController::class, 'getSubProductsByProductId']);
+// Route::get('/get-brands-by-product', [ProductController::class, 'getBrandsByProductId']);
+// Route::get('/get-brands-by-subproduct', [ProductController::class, 'getBrandBySubProductId']);
+
+// Route::get('/get-sub-products', [ProductController::class, 'getSubProductsByProductId']);
+// Route::get('/get-brands', [ProductController::class, 'getBrandByProductId']);
+
+
+
+
+
 
 Route::get('/brand/details/{slug}', [\App\Http\Controllers\BrandController::class, 'details'])->name('brand.details');
 
@@ -413,8 +436,24 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/brand-product-catalogue/create', [BrandProductCatalogueController::class, 'create'])->name('admin.brand-product-catalogue.create');
     Route::post('/admin/brand-product-catalogue/store', [BrandProductCatalogueController::class, 'store'])->name('admin.brand-product-catalogue.store');
     Route::get('/admin/brand-product-catalogue/edit/{id}', [BrandProductCatalogueController::class, 'edit'])->name('admin.brand-product-catalogue.edit');
-    Route::post('/admin/brand-product-catalogue/update/{id}', [BrandProductCatalogueController::class, 'update'])->name('admin.brand-product-catalogue.update');
+    // Route::post('/admin/brand-product-catalogue/update/{id}', [BrandProductCatalogueController::class, 'update'])->name('admin.brand-product-catalogue.update');
+    Route::put('/admin/brand-product-catalogue/update/{id}', [BrandProductCatalogueController::class, 'update'])->name('admin.brand-product-catalogue.update');
     Route::get('/admin/brand-product-catalogue/destroy/{id}', [BrandProductCatalogueController::class, 'destroy'])->name('admin.brand-product-catalogue.destroy');
+
+// Route::get('/admin/brand-product-catalogue', [BrandProductCatalogueController::class, 'index'])
+//     ->name('admin.brand-product-catalogue.index');
+
+// Route::get('/admin/brand-product-catalogue/create', [BrandProductCatalogueController::class, 'create'])
+//     ->name('admin.brand-product-catalogue.create');
+
+// Route::post('/admin/brand-product-catalogue/store', [BrandProductCatalogueController::class, 'store'])
+//     ->name('admin.brand-product-catalogue.store');
+
+// Route::get('/admin/brand-product-catalogue/edit/{id}', [BrandProductCatalogueController::class, 'edit'])
+//     ->name('admin.brand-product-catalogue.edit');
+
+// Route::get('/admin/brand-product-catalogue/destroy/{id}', [BrandProductCatalogueController::class, 'destroy'])
+//     ->name('admin.brand-product-catalogue.destroy');
     
     
     
@@ -429,6 +468,24 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/contact-us', [\App\Http\Controllers\Admin\ContactUsController::class, 'index'])->name('admin.contact-us');
     Route::get('/admin/contact-us/destroy/{id}', [\App\Http\Controllers\Admin\ContactUsController::class, 'destroy'])->name('admin.contact-us.destroy');
     Route::get('/admin/contact-us/view/{id}', [\App\Http\Controllers\Admin\ContactUsController::class, 'view'])->name('admin.contact-us.view');
+
+
+    Route::get('/admin/banner_button', [BannerButtonController::class, 'index'])->name('admin.banner_button.index');
+    Route::get('/admin/banner_button/create', [BannerButtonController::class, 'create'])->name('admin.banner_button.create');
+    Route::post('/admin/banner_button/store', [BannerButtonController::class, 'store'])->name('admin.banner_button.store');
+    Route::get('/admin/banner_button/{id}/edit', [BannerButtonController::class, 'edit'])->name('admin.banner_button.edit');
+    Route::put('/admin/banner_button/{id}/update', [BannerButtonController::class, 'update'])->name('admin.banner_button.update');
+    Route::delete('/admin/banner_button/{id}/destroy', [BannerButtonController::class, 'destroy'])->name('admin.banner_button.destroy');
+
+
+    Route::get('/admin/sub-products', [ProductSubProductController::class, 'index'])->name('admin.sub-products.index');
+    Route::get('/admin/sub-products/create', [ProductSubProductController::class, 'create'])->name('admin.sub-products.create');
+    Route::post('/admin/sub-products/store', [ProductSubProductController::class, 'store'])->name('admin.sub-products.store');
+    Route::get('/admin/sub-products/{id}/edit', [ProductSubProductController::class, 'edit'])->name('admin.sub-products.edit');
+    Route::put('/admin/sub-products/{id}/update', [ProductSubProductController::class, 'update'])->name('admin.sub-products.update');    
+    // Route::delete('/admin/sub-products/{id}/destroy', [ProductSubProductController::class, 'destroy'])->name('admin.sub-products.destroy');
+    Route::delete('/admin/sub-products/{id}', [ProductSubProductController::class, 'destroy'])->name('admin.sub-products.destroy');
+
                     
 
 });

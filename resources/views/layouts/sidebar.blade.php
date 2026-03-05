@@ -22,6 +22,13 @@
             		Home Banner
             	</a>
             </li>
+            <li class="nav-item">
+              <a class="nav-link {{ request()->routeIs('admin.banner_button.index') ? 'active' : '' }}" 
+                href="{{ route('admin.banner_button.index') }}">
+                 <span class="nav-icon"></span> 
+                 Banner Button
+             </a>
+            </li>
           </ul>
         </li>
          
@@ -193,6 +200,12 @@
             	</a>
             	
             </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="{{ route('admin.sub-products.index') }}">
+                  <i class="fas fa-list-ul"></i> Sub-products
+              </a>
+          </li>
             
              <li class="nav-item">
             	<a class="nav-link {{ request()->routeIs('admin.product-our-brand')?'active':'' }}" href="{{ route('admin.product-our-brand') }}">

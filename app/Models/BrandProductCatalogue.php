@@ -18,6 +18,7 @@ class BrandProductCatalogue extends Model
     protected $fillable = [
         'brand_id',
         'product_id',
+        'sub_product_id',
         'filename',
         'status',
         'created_at',
@@ -30,5 +31,15 @@ class BrandProductCatalogue extends Model
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
+
+    public function product()
+{
+    return $this->belongsTo(Product::class, 'product_id');
+}
+
+public function subProduct()
+{
+    return $this->belongsTo(ProductSubProduct::class, 'sub_product_id');
+}
 }
 

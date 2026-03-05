@@ -37,6 +37,14 @@
                     <x-input-error :messages="$errors->get('slug')" class="mt-2" />
                 </div>
                 
+                {{-- @for ($i = 1; $i <= 5; $i++)
+                <div class="mt-4">
+                    <x-input-label for="sub_product_{{ $i }}" :value="__('Sub Product '.$i)" />
+                    <x-text-input id="sub_product_{{ $i }}" class="block mt-1 w-full" type="text" name="sub_product[]" autofocus value="{{ old('sub_product.'.$i) }}" />
+                    <x-input-error :messages="$errors->get('sub_product.'.$i)" class="mt-2" />
+                </div>
+                @endfor --}}
+                
                 
                 <div class="mt-4">
                     <x-input-label for="title_ar" :value="__('Title (AR)')" />

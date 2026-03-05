@@ -165,6 +165,30 @@
     
     
 }
+@media (max-width: 768px) {
+     html, body { overflow-x: hidden; }
+    .location-list-wrapper {
+        max-height: 250px;  /* Adjust height as needed */
+        overflow-y: auto;
+        margin-top: 10px;
+        padding-right: 8px; /* space for scrollbar */
+    }
+
+    /* Optional: smooth scrolling + custom scrollbar */
+    .location-list-wrapper::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .location-list-wrapper::-webkit-scrollbar-thumb {
+        background-color: #000080;
+        border-radius: 4px;
+    }
+
+    .location-list-wrapper::-webkit-scrollbar-track {
+        background-color: #f1f1f1;
+    }
+}
+
     </style>
 </head>
 <body>
@@ -204,6 +228,15 @@
                     <image class="location-marker" href="{{ asset('images/location-icon.svg') }}" x="90" y="-25" width="60" height="80" data-url="https://zafco.com/"/>
                 </g>
 
+                <!-- Europe -->
+<g class="location-label" transform="translate(980, 420)">
+    <rect x="-80" y="-5" width="120" height="30" rx="15" fill="white"/>
+    <text x="-20" y="10" font-family="Montserrat" font-size="14" class="location-text" text-anchor="middle" dy=".3em">Europe</text>
+    <image class="location-marker" href="{{ asset('images/location-icon.svg') }}" 
+           x="40" y="-45" width="60" height="80" data-url="#"/>
+</g>
+
+
                 <!-- Africa -->
                 <g class="location-label" transform="translate(1050, 700)">
                     <rect x="60" y="-10" width="110" height="30" rx="15" fill="white"/>
@@ -225,15 +258,18 @@
                     <image class="location-marker" href="{{ asset('images/location-icon.svg') }}" x="-10" y="-20" width="60" height="80" data-url="https://zafco.com/"/>
                 </g>
             </svg>
-            <ul class="location-list">
-                <text style="color: #000080">Please select your region</text>
-                <li><a href="https://www.zafcointernational.com/" class="location-link">North America</a></li>
-                <li><a href="https://www.zafcointernational.com/" class="location-link">South America</a></li>
-                <li><a href="https://zafco.com/" class="location-link">Middle East</a></li>
-                <li><a href="https://zafco.com/" class="location-link">Africa</a></li>
-                <li><a href="https://zafco.com/" class="location-link">Asia Pacific</a></li>
-                <li><a href="https://zafco.com/" class="location-link">Oceania</a></li>
-            </ul>
+<div class="location-list-wrapper">
+    <ul class="location-list">
+        <text style="color: #000080">Please select your region</text>
+        <li><a href="https://www.zafcointernational.com/" class="location-link">North America</a></li>
+        <li><a href="https://www.zafcointernational.com/" class="location-link">South America</a></li>
+        <li><a href="https://zafco.com/" class="location-link">Middle East</a></li>
+        <li><a href="https://zafco.com/" class="location-link">Africa</a></li>
+        <li><a href="https://zafco.com/" class="location-link">Asia Pacific</a></li>
+        <li><a href="https://zafco.com/" class="location-link">Oceania</a></li>
+        <li><a href="https://zafco.com/" class="location-link">Europe</a></li>
+    </ul>
+</div>
         </div>
     </div>
 

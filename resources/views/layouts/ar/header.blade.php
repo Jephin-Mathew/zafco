@@ -140,7 +140,7 @@
                     <div class="collapse navbar-collapse" id="navbarNav">
                         <div class="menu-wrap">
                             <ul class="navbar-nav">
-                                <li class="nav-item dropdown">
+                                {{-- <li class="nav-item dropdown">
                                     <a class="nav-link dropdown-toggle" href="/" role="button"
                                     data-bs-toggle="dropdown" aria-expanded="false">منتجات&nbsp;&nbsp;&nbsp;</a>
                                      <ul class="dropdown-menu">
@@ -181,7 +181,45 @@
                 
                                         @endforeach
                                     </ul>
-                                </li>
+                                </li> --}}
+                                <li class="nav-item dropdown">
+                                  <a class="nav-link dropdown-toggle" href="/" role="button"
+                                     data-bs-toggle="dropdown" aria-expanded="false">منتجات&nbsp;&nbsp;&nbsp;</a>
+                                  <ul class="dropdown-menu">
+                                      @foreach($productList as $productItem)
+                                          @if($productItem->id == 8 || $productItem->id == 9)
+                                              @continue
+                                          @endif
+                              
+                                          @php
+                                              $brandList = DB::select("select b.* from brands as b where b.id in (select brand_id from product_our_brands where product_id = " . $productItem->id . ") OR b.id in (select brand_id from product_partner_brands where product_id = " . $productItem->id . ") order by b.priority");
+                                          @endphp
+                              
+                                          @if(empty($brandList))
+                                              <li>
+                                                  <a class="dropdown-item" href="{{ route('ar.product.details', $productItem->slug) }}">
+                                                      {{ $productItem->title_ar }}
+                                                  </a>
+                                              </li>
+                                          @else
+                                              <li class="dropdown sub-dropdown">
+                                                  <a class="dropdown-item dropdown-toggle" href="{{ route('ar.product.details', $productItem->slug) }}">
+                                                      {{ $productItem->title_ar }}
+                                                  </a>
+                                                  <ul class="dropdown-menu" role="menu">
+                                                      @foreach($brandList as $brandItem)
+                                                          <li>
+                                                              <a href="{{ route('ar.brand.details', $brandItem->slug) }}" class="text-black dropdown-item">
+                                                                  {{ $brandItem->title_ar }}
+                                                              </a>
+                                                          </li>
+                                                      @endforeach
+                                                  </ul>
+                                              </li>
+                                          @endif
+                                      @endforeach
+                                  </ul>
+                              </li>
                               
                                 <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle" href="/ar" role="button" data-bs-toggle="dropdown" aria-expanded="false">من نحن&nbsp;&nbsp;&nbsp;</a>

@@ -10,11 +10,7 @@ class Product extends Model
     use HasFactory;
     
     protected $table = "product";
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
-     */
+    
     protected $fillable = [
         'title',
         'title_ar',
@@ -59,5 +55,17 @@ class Product extends Model
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
-}
 
+    /**
+     * Relationship to get the sub-products associated with the product
+     */
+    public function subProducts()
+    {
+        return $this->hasMany(ProductSubProduct::class, 'product_id');
+    }
+    
+    public function parentProducts()
+    {
+        return $this->hasMany(ProductSubProduct::class, 'sub_product_id');
+    }
+}
